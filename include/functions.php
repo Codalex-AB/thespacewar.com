@@ -848,9 +848,10 @@ function commanderData() : array
             'deck' => 1,
             'name' => 'Keve Bakins',
             'title' => 'Tactical Organizer',
-            'rules' => 'Action phase: Freely rearrange your station cards.<br><br>Station damage: Look at your station cards. You choose which are flipped.',
+            'rules' => 'Deck building: You may include up to 4 copies of each card instead of 3.',
             'lore' => '"What matters in war is not strength, but the ability to reorganize resources and adapt faster than your enemy."',
             'changelog' => [
+                'Reworked in November 2026: New deck-building ability replaces both station-card abilities.',
                 'Buff in October 2026: Life increased from 3 to 6.',
                 'Buff in December 2025: Second ability added (look at station cards and choose which are flipped).',
                 'June 2019: Created.',
@@ -1195,18 +1196,18 @@ function show_cards_by_type_saved_img(array $cards_data, array $cards, string $t
     foreach ($cards_data as $card => $value) {
         if ($value['type'] != $type) continue;
         if (!isset($cards[$value['id']])) continue;
-        echo "<div>";
-        for ($i=0; $i < $cards[$value['id']]; $i++) {
+        $visible_copies = min(4, $cards[$value['id']]);
+        $card_count += $cards[$value['id']];
+        echo $visible_copies === 4 ? "<div class='four-copies'>" : "<div>";
+        for ($i=0; $i < $visible_copies; $i++) {
             echo "<img style='";
-            $card_count++;
             if ($i > 0) {
-                $margin_top = min(46, 23*$i);
-                echo "margin-top:".$margin_top."px;";
+                echo "margin-top:".(23*$i)."px;";
             }
             echo "' src=\"https://images.thespacewar.com/card-".$value['id'].".jpg\">";
-            if ($value['id'] == 78 && $cards[$value['id']] > 4) {
-                echo "<div class='extra-count'>".$cards[$value['id']]."</div>";
-            }
+        }
+        if ($cards[$value['id']] > 4) {
+            echo "<div class='extra-count'>".$cards[$value['id']]."</div>";
         }
         echo "</div>";
     }

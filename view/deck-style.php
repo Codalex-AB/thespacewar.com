@@ -20,6 +20,9 @@
         height:191px;
         width: 107px;
     }
+    .saved div.four-copies {
+        height:214px;
+    }
     .saved div img {
         width:100px;
         position:absolute;

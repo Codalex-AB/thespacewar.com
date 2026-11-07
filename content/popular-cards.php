@@ -74,7 +74,7 @@ usort($commanders_count, function ($a, $b) {
 // The below 2 comments are old and not needed now
 //$comments['capt-shera-kinson'] = 'Buff in September 2021';
 //$comments['alien-missile'] = 'Buff in August 2020';
-$comments['drone'] = '10 copies allowed, all other cards max 3 copies';
+$comments['drone'] = '10 copies allowed; other cards allow 3 copies, or 4 with Keve Bakins';
 
 
 echo '<style>img {display:none;height:350px;} .img-hover:hover img, .img-hover2:hover img {display:block;position:absolute;margin-left:300px;margin-top:-120px;} .img-hover2:hover img {margin-left:-100px;}</style>';

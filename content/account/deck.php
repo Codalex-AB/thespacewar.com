@@ -12,14 +12,24 @@ function generate_print_url(int $commander, array $cards) : string
     return $print_url;
 }
 
-function cards_as_json(array $cards_data, int &$total_cards) : string
+function card_copy_limit(int $card_id, int $commander_id) : int
+{
+    if ($card_id === 78) return 10; // Drone
+    return $commander_id === 2 ? 4 : 3; // Keve Bakins
+}
+
+function cards_as_json(array $cards_data, int $commander_id, int &$total_cards) : string
 {
     $a = [];
 
     foreach ($cards_data as $card => $value) {
         $value['id'] = (int) $value['id'];
-        if ($_POST['cardcount-'.$value['id']] == 0) continue;
-        $a[$value['id']] = (int) $_POST['cardcount-'.$value['id']];
+        $card_count = max(0, min(
+            (int) ($_POST['cardcount-'.$value['id']] ?? 0),
+            card_copy_limit($value['id'], $commander_id)
+        ));
+        if ($card_count === 0) continue;
+        $a[$value['id']] = $card_count;
         $total_cards += $a[$value['id']];
     }
 
@@ -163,7 +173,7 @@ if (isset($_POST['submit'])) {
     $_POST['commander'] = (int) $_POST['commander'];
 
     $total_cards = 0;
-    $cards_as_json = cards_as_json($cards_data, $total_cards);
+    $cards_as_json = cards_as_json($cards_data, $_POST['commander'], $total_cards);
 
 
     $_POST['public'] = isset($_POST['public']) ? 1 : 0;
@@ -318,7 +328,7 @@ if ($edit_deck) {
 <p>This is for playing in the constructed play format (coming soon online).</p>
 
 <ul>
-    <li>Maximum of 3 copies of each card except Drone which you can have 10 copies of.</li>
+    <li>Maximum of 3 copies of each card, or 4 with Keve Bakins, except Drone which you can have 10 copies of.</li>
     <li>Select any commander for your deck.</li>
     <li>Deck size must be between 50 and 70 cards.</li>
     <li>The dots above the cards indicates if you have copies with Silver, Gold or Diamond frame. See more <a href="/account/your-cards">on this page</a>.</li>
@@ -337,16 +347,47 @@ window.addEventListener("hashchange", function () {
 
 var deckCount = <?=$total_cards ?? 0 ?>;
 
+function cardCopyLimit(id) {
+    if (id == 78) return 10; // Drone
+    return document.getElementById('commander').value == 2 ? 4 : 3; // Keve Bakins
+}
+
+function applyCardCopyLimits() {
+    var cardCounts = document.querySelectorAll("input[id^='cardcount-']");
+    [].forEach.call(cardCounts, function(input) {
+        var id = parseInt(input.id.replace('cardcount-', ''), 10);
+        var cardCount = parseInt(input.value, 10);
+        var limit = cardCopyLimit(id);
+
+        if (cardCount > limit) {
+            deckCount -= cardCount - limit;
+            cardCount = limit;
+            input.value = cardCount;
+            document.getElementById('count-' + id).innerHTML = cardCount;
+        }
+
+        document.getElementById('add-' + id).style.display = cardCount >= limit ? 'none' : 'inline';
+        document.getElementById('remove-' + id).style.display = cardCount === 0 ? 'none' : 'inline';
+    });
+    document.getElementById('deckCount').innerHTML = deckCount;
+}
+
+function updateDeckValidity() {
+    var validDeckSize = deckCount > 49 && deckCount < 71;
+    var commanderSelected = document.getElementById('commander').value > 0;
+    document.getElementById('deckCount').style.color = validDeckSize ? 'green' : 'red';
+    document.getElementById('save-button').disabled = !(validDeckSize && commanderSelected);
+}
+
 function addRemoveCard(id, action) {
-    var commander = document.getElementById('commander').value;
-    var cardCount = document.getElementById('count-' + id).innerHTML;
-    if (action == 'add') {
+    var cardCount = parseInt(document.getElementById('count-' + id).innerHTML, 10);
+    if (action == 'add' && cardCount < cardCopyLimit(id)) {
         cardCount ++;
         deckCount ++;
         var x = document.getElementById('remove-' + id);
         x.style.display = "inline";
     }
-    if (action == 'remove') {
+    if (action == 'remove' && cardCount > 0) {
         cardCount --;
         deckCount --;
         var x = document.getElementById('add-' + id);
@@ -356,23 +397,8 @@ function addRemoveCard(id, action) {
     document.getElementById('cardcount-' + id).value = cardCount;
     document.getElementById('deckCount').innerHTML = deckCount;
 
-    if (deckCount > 49 && deckCount < 71) {
-        document.getElementById('deckCount').style.color = 'green';
-        if (commander > 0) {
-            document.getElementById('save-button').disabled = false;
-        }
-    }
-    if (deckCount > 70 || deckCount < 50) {
-        document.getElementById('deckCount').style.color = 'red';
-        document.getElementById('save-button').disabled = true;
-    }
-    if (id == 78 && cardCount == 10) { // Drone
-        var x = document.getElementById('add-' + id);
-        x.style.display = "none";
-    //} else if (id == 6 && cardCount == 1) { // Fast Missile
-    //    var x = document.getElementById('add-' + id);
-    //    x.style.display = "none";
-    } else if (id != 78 && cardCount == 3) {
+    updateDeckValidity();
+    if (cardCount >= cardCopyLimit(id)) {
         var x = document.getElementById('add-' + id);
         x.style.display = "none";
     }
@@ -394,10 +420,8 @@ function chooseCommander(id) {
     element.classList.add("selected-commander");
 
     document.getElementById('commander').value = id;
-
-    if (deckCount > 49 && deckCount < 71) {
-        document.getElementById('save-button').disabled = false;
-    }
+    applyCardCopyLimits();
+    updateDeckValidity();
 
     return true 
 }
@@ -486,7 +510,7 @@ function chooseCommander(id) {
     document.getElementById('save-button').disabled = false;
 
     <?php foreach ($cards as $card_id => $card_count) {
-        if (($card_id == 78 && $card_count == 10) || ($card_id != 78 && $card_count == 3)) {
+        if ($card_count >= card_copy_limit((int) $card_id, (int) $row['commander'])) {
             echo "var x = document.getElementById('add-' + ".$card_id.");";
             echo "x.style.display = 'none';";
         }

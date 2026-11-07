@@ -13,7 +13,7 @@ include(ROOT.'view/head.php');
 
 <ol>
     <li>You may include any published cards from any of the decks to make your own unique deck.</li>
-    <li>Maximum of 3 copies of each card except Drone which you can have 10 copies of.</li>
+    <li>Maximum of 3 copies of each card, or 4 with Keve Bakins, except Drone which you can have 10 copies of.</li>
     <li>Select any commander for your deck.</li>
     <li>Deck size must be between 50 and 70 cards.</li>
     <li>Proxies (cards printed from this site) are ok when playing, even in official tournaments (as long as card sleeves are used).</li>

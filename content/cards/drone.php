@@ -1,4 +1,4 @@
-<p>Drone is the only card you can have more than 3 copies of in your <a href='/constructed'>constructed deck</a>, you may have 10.</p>
+<p>Drone is the only card you can have more than 4 copies of in your <a href='/constructed'>constructed deck</a>, you may have 10.</p>
 
 <h2>Cards Good With</h2>
 
