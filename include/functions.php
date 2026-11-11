@@ -849,7 +849,7 @@ function commanderData() : array
             'name' => 'Keve Bakins',
             'title' => 'Tactical Organizer',
             'rules' => 'Deck building: You may include up to 4 copies of each card instead of 3.',
-            'lore' => '"What matters in war is not strength, but the ability to reorganize resources and adapt faster than your enemy."',
+            'lore' => 'Keve Bakins believes wars are won long before the first battle. Through meticulous planning and efficient organization, he ensures his forces are always prepared, with more options at his disposal than his enemies can anticipate.',
             'changelog' => [
                 'Reworked in November 2026: New deck-building ability replaces both station-card abilities. Life reduced from 6 to 4.',
                 'Buff in October 2026: Life increased from 3 to 6.',
@@ -937,7 +937,7 @@ function commanderData() : array
             'name' => 'Crakux',
             'title' => 'Rage Incarnate',
             'rules' => 'When one of your spaceships is destroyed, you may draw a card if you have no more cards in hand than your opponent.',
-            'lore' => 'Crakux, leader of the Zoleons, has sworn together with his Drones to hunt down and destroy every single one of his enemies. As everybody probably knows by now, the home planet of the Zoleons was recently destroyed in the last war, a tragedy that fuels his rage.',
+            'lore' => 'Crakux, leader of the Zoleons, has sworn to hunt down and destroy every enemy alongside his Drones. The destruction of the Zoleon home planet in the last war fuels his relentless rage.',
             'changelog' => [
                 'Reworked in November 2026: The attack bonus was replaced with a card-drawing ability when one of your spaceships is destroyed.',
                 'Buff in October 2026: Now all your spaceships and not only Drones get +1 attack, to better suit the constructed format and also a needed buff.',
@@ -992,7 +992,7 @@ function commanderData() : array
             'name' => 'Capt. Wayne McCarter',
             'title' => 'Combat Specialist',
             'rules' => 'Your spaceships are not Slow.<br>Your spaceships with action cost 4 or more cost 2 less to play.',
-            'lore' => 'Wayne McCarter has little patience for lengthy preparations or cautious strategies. His philosophy is simple: strike first, strike hard, and overwhelm the enemy. Under his command, massive warships are deployed with remarkable speed, leaving opponents little time to react.',
+            'lore' => 'Wayne McCarter has little patience for cautious strategies. His philosophy is simple: strike first, strike hard, and overwhelm the enemy. Under his command, massive warships deploy at incredible speed, leaving opponents little time to react.',
             'changelog' => [
                 'Reworked in November 2026: The Starship attack ability was replaced. Now none of your spaceships are Slow, and spaceships with action cost 4 or more cost 2 less to play.',
                 'Buff in January 2026: The additional attack is now a normal 3 damage attack and not a 1 damage attack.',
