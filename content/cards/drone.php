@@ -4,7 +4,6 @@
 
 <?=cardImage('full-attack')?>
 <?=cardImage('drone-leader')?>
-<?=cardImage('fusion-ship')?>
 <?=cardImage('collision-skill')?>
 
 <h2>Cards Good Against</h2>

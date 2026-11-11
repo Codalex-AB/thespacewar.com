@@ -5,7 +5,6 @@
 <?=cardImage('time-travel-portal')?>
 <?=cardImage('hacker')?>
 <?=cardImage('starhunter')?>
-<?=cardImage('fusion-ship')?>
 <?=cardImage('death-ray-cannon')?>
 <?=cardImage('stormfalcon')?>
 

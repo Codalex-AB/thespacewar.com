@@ -16,7 +16,7 @@
 
 <h2>Meaning of "Excess damage goes through shields"</h2>
 
-<p>The shield absorbs damage equal to its remaining defense, and any excess damage is dealt to the enemy station. For example, if Nuclear Missile attacks a shield with 4 defense remaining, the shield is destroyed and the remaining 6 damage is dealt to the enemy station.</p>
+<p>The shield absorbs damage equal to its remaining defense, and any excess damage is dealt to the enemy station. For example, if Nuclear Missile attacks a shield with 4 defense remaining, the shield is destroyed and the remaining 8 damage is dealt to the enemy station.</p>
 
 <h2>Suggested rule</h2>
 
@@ -26,6 +26,7 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026:<br>Attack increased from 10 to 12.</li>
     <li>August 2020:<br>New mechanic added to this card: Excess damage goes through shields.</li>
     <li>September 2018: Created.</li>
 </ul>

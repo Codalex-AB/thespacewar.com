@@ -40,6 +40,7 @@ $internal_redirects = [
     'cards/over-capacity' => 'cards/corrupted-outpost',
     'cards/secret-deposit' => 'cards/extra-deposit',
     'cards/deploy-starship' => 'cards/deploy-spaceship',
+    'cards/fusion-ship' => 'cards/vanguard',
 ];
 
 

@@ -1,7 +1,6 @@
 <h2>Examples of Great Targets</h2>
 
 <?=cardImage('starhunter')?>
-<?=cardImage('fusion-ship')?>
 <?=cardImage('stormfalcon')?>
 <?=cardImage('disturbing-sensor')?>
 <?=cardImage('hunter')?>
