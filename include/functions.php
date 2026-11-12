@@ -1013,6 +1013,18 @@ function commanderData() : array
                 'January 2020: Created.',
             ],
         ],
+        'vorlax' => [
+            'id' => 14,
+            'life' => 4,
+            'deck' => 2,
+            'name' => 'Vorlax',
+            'title' => 'Battlefield Shaper',
+            'rules' => 'At the end of your first turn:<br>Search your draw pile for 2 Duration cards and put them into play.',
+            'lore' => 'Vorlax never attacks an enemy on neutral ground. Before his fleet advances, he poisons the air, disrupts communications, and bends the battlefield to the Swarm\'s advantage. His influence lingers long after the fighting begins.',
+            'changelog' => [
+                'November 2026: Created.',
+            ],
+        ],
     ];
 
 }
