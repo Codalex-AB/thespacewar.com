@@ -845,13 +845,13 @@ function commanderData() : array
         'keve-bakins' => [
             'id' => 2,
             'life' => 4,
-            'deck' => 1,
+            'deck' => 3,
             'name' => 'Keve Bakins',
             'title' => 'Tactical Organizer',
             'rules' => 'Deck building: You may include up to 4 copies of each card instead of 3.',
             'lore' => 'Keve Bakins believes wars are won long before the first battle. Through meticulous planning and efficient organization, he ensures his forces are always prepared, with more options at his disposal than his enemies can anticipate.',
             'changelog' => [
-                'Reworked in November 2026: New deck-building ability replaces both station-card abilities. Life reduced from 6 to 4.',
+                'Reworked in November 2026: New deck-building ability replaces both station-card abilities. Life reduced from 6 to 4. Moved to the United Stars deck.',
                 'Buff in October 2026: Life increased from 3 to 6.',
                 'Buff in December 2025: Second ability added (look at station cards and choose which are flipped).',
                 'June 2019: Created.',
