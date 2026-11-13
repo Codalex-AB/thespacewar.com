@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title><?= $title_tag ?></title>
+    <title><?= htmlspecialchars($title_tag) ?></title>
     <link rel="shortcut icon" type="image/x-icon" href="https://images.thespacewar.com/favicon.ico">
     <meta charset="utf-8">
     <?php if ($title_tag != '404 | TheSpaceWar.com') { // XSS protection ?>
