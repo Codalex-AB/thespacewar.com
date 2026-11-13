@@ -28,6 +28,9 @@ foreach ($commander_data as $commander_slug => $commander) {
 <p>These can move and attack. Sometimes they have special abilities.</p>
 <?php
 $cards_array = getCardData();
+uasort($cards_array, static function (array $first_card, array $second_card) : int {
+    return (int) $second_card['cost'] <=> (int) $first_card['cost'];
+});
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 1 || $value['type'] != 'Spaceship' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -36,7 +39,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Event Cards</h2>
 <p>Playing an event card means that something happens a single time. The card gets placed directly in the discard pile.</p>
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 1 || $value['type'] != 'Event' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -45,7 +47,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Duration Cards</h2>
 <p>These cards stay on the table and alter the game in some way. The action cost of the card has to be paid each turn for it to remain in play.</p>
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 1 || $value['type'] != 'Duration' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -54,7 +55,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Missile Cards</h2>
 <p>More powerful and quicker than spaceships, but they are destroyed when hitting their target.</p>
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 1 || $value['type'] != 'Missile' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -63,7 +63,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Defense Cards</h2>
 <p>These defend your space station and cannot move.</p>
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 1 || $value['type'] != 'Defense' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";

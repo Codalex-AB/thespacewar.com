@@ -32,6 +32,9 @@ foreach ($commander_data as $commander_slug => $commander) {
 
 <?php
 $cards_array = getCardData();
+uasort($cards_array, static function (array $first_card, array $second_card) : int {
+    return (int) $second_card['cost'] <=> (int) $first_card['cost'];
+});
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 3 || $value['type'] != 'Spaceship' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -40,7 +43,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Event Cards</h2>
 
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 3 || $value['type'] != 'Event' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -49,7 +51,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Duration Cards</h2>
 
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 3 || $value['type'] != 'Duration' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -59,7 +60,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Missile Cards</h2>
 
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 3 || $value['type'] != 'Missile' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
@@ -69,7 +69,6 @@ foreach ($cards_array as $key => $value) {
 <h2>Defense Cards</h2>
 
 <?php
-$cards_array = getCardData();
 foreach ($cards_array as $key => $value) {
     if ( $value['deck_id'] != 3 || $value['type'] != 'Defense' ) continue;
     echo "<a href='/cards/".nameToSlug($value['name'])."'><img src='https://images.thespacewar.com/card-".$value['id'].".jpg'></a>";
