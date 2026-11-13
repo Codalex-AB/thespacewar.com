@@ -23,6 +23,21 @@ require(ROOT.'view/head.php');
 
 <div class="lore"><?=$data['lore']?></div>
 
+<?php if ($slug === 'vorlax'): ?>
+<h2>Duration Cards</h2>
+
+<?php
+$cards_array = getCardData();
+uasort($cards_array, static function (array $first_card, array $second_card) : int {
+    return (int) $second_card['cost'] <=> (int) $first_card['cost'];
+});
+foreach ($cards_array as $card_slug => $card): ?>
+    <?php if ($card['type'] !== 'Duration') continue; ?>
+    <?=cardImage($card_slug)?>
+<?php endforeach; ?>
+
+<?php endif; ?>
+
 <?php if ($slug === 'the-miller'): ?>
 <h2>Cards Good With This Commander</h2>
 
