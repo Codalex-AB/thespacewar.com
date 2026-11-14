@@ -10,6 +10,7 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026:<br>Now does 3 damage to shields instead of 2.</li>
     <li>Nerf in 2020:<br>Added "Shields protects but receives 2 damage instead of 1.", initially shields did not protect.</li>
     <li>September 2019: Created.</li>
 </ul>

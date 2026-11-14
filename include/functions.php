@@ -860,12 +860,13 @@ function commanderData() : array
         'nicia-satu' => [
             'id' => 3,
             'life' => 4,
-            'deck' => 1,
+            'deck' => 3,
             'name' => 'Nicia Satu',
             'title' => 'Tactical Reserves',
             'rules' => 'Spend 1 action: Put a Charge counter on this commander.<br>Action phase: Remove any number of Charges to gain that many actions.<br>Spend 3 Charges: Counter a 0-cost card.',
             'lore' => '"Victory does not belong to the strongest, but to the one who knows exactly when to act."',
             'changelog' => [
+                'November 2026: moved from The Terrans to United Stars deck.',
                 'Buff in October 2026: Life increased from 3 to 4.',
                 'Buff in January 2026: Can now also spend 3 Charges to counter any 0 cost card. Life reduced from 4 to 3.',
                 'Reworked in December 2025: Completely new. Earlier ability had: "Begin the game with any green defense card in play. You do not receive 3 damage if your draw pile is empty in your draw phase."',
@@ -988,11 +989,11 @@ function commanderData() : array
         'capt-wayne-mccarter' => [
             'id' => 12,
             'life' => 4,
-            'deck' => 3,
+            'deck' => 1,
             'name' => 'Capt. Wayne McCarter',
             'title' => 'Combat Specialist',
-            'rules' => 'Your spaceships are not Slow.<br>Your spaceships with action cost 4 or more cost 2 less to play.',
-            'lore' => 'Wayne McCarter has little patience for cautious strategies. His philosophy is simple: strike first, strike hard, and overwhelm the enemy. Under his command, massive warships deploy at incredible speed, leaving opponents little time to react.',
+            'rules' => 'Your spaceships are not Slow.<br>Your spaceships with action cost 5 or more cost 2 less to play.',
+            'lore' => 'Wayne McCarter has little patience for cautious strategies. His philosophy is simple: strike first, strike hard, and overwhelm the enemy. Under his command, massive warships deploy at incredible speed, leaving opponents little time to react. Commander moved to The Terrans deck.',
             'changelog' => [
                 'Reworked in November 2026: The Starship attack ability was replaced. Now none of your spaceships are Slow, and spaceships with action cost 4 or more cost 2 less to play.',
                 'Buff in January 2026: The additional attack is now a normal 3 damage attack and not a 1 damage attack.',
@@ -1001,13 +1002,14 @@ function commanderData() : array
         ],
         'zyre' => [
             'id' => 13,
-            'life' => 2,
+            'life' => 4,
             'deck' => 3,
             'name' => 'Zyre',
-            'title' => 'Energy Expert',
-            'rules' => 'You receive 3 actions for each station card in the second row (instead of 2).',
-            'lore' => 'Zyre is a specialist in extreme energy optimization. By restructuring station power flow, he extracts far more output than standard designs allow.',
+            'title' => 'Battlefield Shaper',
+            'rules' => 'At the end of your first turn:<br>Search your draw pile for a duration card and put it into play.<br><br>Spend 2 actions: search your draw pile for a duration card, reveal it and put it into your hand.',
+            'lore' => 'Zyre shapes the battlefield before fighting begins, manipulating celestial forces and resources until every conflict unfolds on his terms.',
             'changelog' => [
+                'Rework in November 2026: The text of this card was moved to the commander Vorlax and this commander was reworked.',
                 'Buff in October 2026: The following removed "Your maximum number of station cards is 6 (instead of 7).". Life reduced from 3 to 2.',
                 'Correction in December 2025: Maximum reduced from 7 to 6 (because game rule maximum reduced from 8 to 7).',
                 'January 2020: Created.',
@@ -1015,14 +1017,14 @@ function commanderData() : array
         ],
         'vorlax' => [
             'id' => 14,
-            'life' => 4,
+            'life' => 2,
             'deck' => 2,
             'name' => 'Vorlax',
-            'title' => 'Battlefield Shaper',
-            'rules' => 'At the end of your first turn:<br>Search your draw pile for 2 Duration cards and put them into play.',
-            'lore' => 'Vorlax never attacks an enemy on neutral ground. Before his fleet advances, he poisons the air, disrupts communications, and bends the battlefield to the Swarm\'s advantage. His influence lingers long after the fighting begins.',
+            'title' => 'Power Engineer',
+            'rules' => 'You receive 3 actions for each station card in the second row (instead of 2).',
+            'lore' => 'Vorlax designs stations for one purpose: power. By linking their deepest reactors into a single network, he draws more energy from every section than their creators thought possible.',
             'changelog' => [
-                'November 2026: Created.',
+                'November 2026: Created but took the text from commander Zyre.',
             ],
         ],
     ];

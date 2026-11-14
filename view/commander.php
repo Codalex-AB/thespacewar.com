@@ -23,7 +23,7 @@ require(ROOT.'view/head.php');
 
 <div class="lore"><?=$data['lore']?></div>
 
-<?php if ($slug === 'vorlax'): ?>
+<?php if ($slug === 'zyre'): ?>
 <h2>Duration Cards</h2>
 
 <?php

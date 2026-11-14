@@ -8,7 +8,7 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
-    <li>October 2026:<br>Card moved to The Swarm deck and is being replaced with <a href="/cards/revive-procedure">Revive Procedure</a>.</li>
+    <li>Buff in November 2026:<br>Player can now choose which card to return, as it was before.</li>
     <li>Nerf in December 2025:<br>Instead of returning any card the opponent now chooses between 2 options.</li>
     <li>April 2020: Created.</li>
 </ul>
