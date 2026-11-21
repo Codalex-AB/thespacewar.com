@@ -68,7 +68,7 @@ function show_cards_by_type(array $cards_data, array $cards, string $type) : voi
                 echo '</span>';
             }
             echo '&nbsp;</div>';
-            echo "<a href='/cards/".$value['slug']."' target='_blank'><img src=\"https://images.thespacewar.com/card-".$value['id'].".jpg\"></a>";
+            echo "<a href='/cards/".$value['slug']."' target='_blank' rel='noopener'><img src=\"https://images.thespacewar.com/card-".$value['id'].".jpg\"></a>";
             echo "<div><a href='javascript:void(0)' onclick=\"javascript:addRemoveCard(".$value['id'].", 'remove')\" id='remove-".$value['id']."' style='display:none;'>-</a></div>";
             echo "<div><span id='count-".$value['id']."'>";
             echo $cards[$value['id']] ?? 0;
@@ -203,6 +203,7 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         width:143px;
         margin-right: 30px;
         display:inline-table;
+        position:relative;
         text-align:center;
         font-size: 31px;
         font-family: courier;
@@ -219,6 +220,34 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         background: none;
         transition: none;
     }
+    .card-selection .card .card-page-link {
+        align-items:center;
+        background:rgba(0, 0, 0, 0.85);
+        border:1px solid rgba(255, 255, 255, 0.75);
+        border-radius:4px;
+        box-sizing:border-box;
+        display:flex;
+        font-family:Verdana, sans-serif;
+        font-size:16px;
+        height:28px;
+        justify-content:center;
+        opacity:0;
+        position:absolute;
+        right:4px;
+        top:29px;
+        width:28px;
+        z-index:2;
+    }
+    .card-selection .card:hover .card-page-link,
+    .card-selection .card .card-page-link:focus {
+        opacity:1;
+    }
+    .card-selection .card .card-page-link:hover,
+    .card-selection .card .card-page-link:focus {
+        background:#315c8c;
+        color:#fff;
+        outline:none;
+    }
     .card-selection img {
         height:200px;
     }
@@ -226,6 +255,7 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         transform:scale(2);
         transition: all 0.2s ease;
         background-color: #000;
+        z-index:3;
     }
     .card-selection .card:hover div {
         width: 20px;
@@ -447,7 +477,7 @@ function chooseCommander(id) {
     <h2>Select 1 commander</h2>
     <?php
     foreach ($commander_data as $commander_slug => $commander) {
-        echo "<div class='card'>";
+        echo "<div class='card commander-card'>";
         $frame_id = $commander['id']+10000;
         echo '<div class="frames-data">';
         if ( isset( $framed_cards[$frame_id][1] ) ) {
@@ -472,7 +502,9 @@ function chooseCommander(id) {
             echo '</span>';
         }
         echo '&nbsp;</div>';
-        echo "<a href='javascript:void(0)' onclick='javascript:chooseCommander(".$commander['id'].")'><img id='commander-".$commander['id']."'  src='https://images.thespacewar.com/commander-".$commander['id'].".png'></a></div>";
+        echo "<a href='javascript:void(0)' onclick='javascript:chooseCommander(".$commander['id'].")'><img id='commander-".$commander['id']."' src='https://images.thespacewar.com/commander-".$commander['id'].".png'></a>";
+        echo "<a class='card-page-link' href='/commanders/".$commander_slug."' target='_blank' rel='noopener' title='Open ".htmlspecialchars($commander['name'], ENT_QUOTES)." card page' aria-label='Open ".htmlspecialchars($commander['name'], ENT_QUOTES)." card page in a new tab'>&#8599;</a>";
+        echo "</div>";
     }
     ?>
 
