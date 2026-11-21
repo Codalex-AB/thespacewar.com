@@ -68,7 +68,8 @@ function show_cards_by_type(array $cards_data, array $cards, string $type) : voi
                 echo '</span>';
             }
             echo '&nbsp;</div>';
-            echo "<a href='/cards/".$value['slug']."' target='_blank' rel='noopener'><img src=\"https://images.thespacewar.com/card-".$value['id'].".jpg\"></a>";
+            echo "<img src=\"https://images.thespacewar.com/card-".$value['id'].".jpg\">";
+            echo "<a class='card-page-link' href='/cards/".$value['slug']."' target='_blank' rel='noopener' title='Open ".htmlspecialchars($value['name'], ENT_QUOTES)." card page' aria-label='Open ".htmlspecialchars($value['name'], ENT_QUOTES)." card page in a new tab'>&#8599;</a>";
             echo "<div><a href='javascript:void(0)' onclick=\"javascript:addRemoveCard(".$value['id'].", 'remove')\" id='remove-".$value['id']."' style='display:none;'>-</a></div>";
             echo "<div><span id='count-".$value['id']."'>";
             echo $cards[$value['id']] ?? 0;
