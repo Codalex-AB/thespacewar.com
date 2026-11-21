@@ -212,7 +212,7 @@ require(ROOT.'view/head.php');
 <p>
   Some spaceships can repair. Repair works like attacking in terms of range: a ship can repair only a target in the same zone.
   Repair removes damage from the target, and if the target is paralyzed, repair also removes paralysis.
-  A spaceship cannot attack the enemy station on the same turn its paralysis is removed.
+  A spaceship cannot do anything during the turn its paralysis is removed.
   A repair ship may repair itself unless it is paralyzed.
   Commanders cannot be repaired.
 </p>
@@ -240,7 +240,7 @@ require(ROOT.'view/head.php');
 <p><strong>Fast</strong> – Can move the first turn.</p>
 <p><strong>From anywhere</strong> – A player may search their draw pile, discard pile, or station cards. If a player searches their draw pile, it must be shuffled afterward.</p>
 <p><strong>No effect</strong> – Ignore all text in the card's text box. The card is still paid for, and duration cards with no effect are still handled normally during duration upkeep.</p>
-<p><strong>Paralyze</strong> – Turn the card sideways and it cannot do anything until repaired. Cannot receive counters.</p>
+<p><strong>Paralyze</strong> – Turn the spaceship sideways. It has <strong>No effect</strong>: ignore all text in its text box. It cannot attack, move, or receive counters until repaired. After its paralysis is removed, it cannot do anything for the rest of that turn (attack, move, active ability).</p>
 <p><strong>Put into play</strong> – To place a card directly into a player’s Home Zone without paying its cost. Cards put into play do not come from the hand and cannot be countered.</p>
 <p><strong>Slow</strong> – Each turn can either move or attack but not both.</p>
 

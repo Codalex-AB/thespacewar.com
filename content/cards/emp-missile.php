@@ -16,7 +16,7 @@
 <h2>Rule Clarification</h2>
 
 <ul>
-    <li>A spaceship previously paralyzed and then repaired can attack the same turn that it gets repaired.</li>
+    <li>A spaceship cannot do anything during the turn its paralysis is removed.</li>
 </ul>
 
 <h2>Changelog During Playtesting</h2>
