@@ -26,7 +26,7 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
-    <li>Buff in November 2026:<br>Attack increased from 10 to 12.</li>
+    <li>Buff in November 2026:<br>Attack increased from 10 to 12. Defense value increased from 3 to 4.</li>
     <li>August 2020:<br>New mechanic added to this card: Excess damage goes through shields.</li>
     <li>September 2018: Created.</li>
 </ul>

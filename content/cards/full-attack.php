@@ -24,7 +24,7 @@ foreach (getCardData() as $card_slug => $card) {
 <h2>Changelog During Playtesting</h2>
 
 <ul>
-    <li>Buff in November 2026:<br>Not delayed anymore. Extra attack damage is based on attack value and not action cost.</li>
+    <li>Buff in November 2026:<br>Extra attack damage is based on attack value and not action cost. Cost decreased from 2 to 1.</li>
     <li>Rework in October 2026:<br>Earlier it gave all your spaceships +1 in attack value.</li>
     <li>Nerf in January 2020:<br>Used to cost 3 and also made your spaceships fast. But I changed because it would be too good when playing constructed and using a deck similar to The Swarm.</li>
     <li>September 2018: Created.</li>

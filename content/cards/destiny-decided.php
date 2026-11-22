@@ -22,7 +22,8 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
-    <li>Buff in September 2026:<br>New added "Missile cards can no longer be played".</li>
+    <li>Nerf in November 2026:<br>Removed &ldquo;Missile (red) cards can&rsquo;t be played.&rdquo;</li>
+    <li>Buff in September 2026:<br>New added &ldquo;Missile cards can no longer be played&rsquo;.</li>
     <li>Buff in January 2026:<br>Requirement to discard a card after each draw phase is removed.</li>
     <li>Buff in December 2025:<br>This was the previous card text "You cannot play any card. The opponent can only play 1 card during their turn and this card cannot be an Event (orange) card."</li>
     <li>May 2019:<br>Used to cost 3 and just be that both players can only play 1 card per turn.</li>

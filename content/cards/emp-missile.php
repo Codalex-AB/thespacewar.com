@@ -22,6 +22,7 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026:<br>Cost decreased from 2 to 1.</li>
     <li>Buff in August 2021: Defense value increased from 2 to 3.</li>
     <li>September 2018: Created.</li>
 </ul>

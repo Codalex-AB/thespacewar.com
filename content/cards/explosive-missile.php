@@ -7,5 +7,6 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026:<br>Attack value increased from 4 to 5.</li>
     <li>September 2018: Created.</li>
 </ul>
