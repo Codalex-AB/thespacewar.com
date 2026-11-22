@@ -1,4 +1,4 @@
-<p>Trigger-Happy Joe is a card that can be good in some situations, for example to destroy two different targets in a single turn. Together with Full Attack it becomes a truly great card doing 2 + 2 damage in a single turn.</p>
+<p>Trigger-Happy Joe can attack three times per turn, letting it take out several low-defense targets in a single turn.</p>
 
 <h2>Cards Good With</h2>
 
@@ -14,12 +14,13 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026:<br>Can attack 3 times per turn instead of 2.</li>
     <li>September 2018: Created.</li>
 </ul>
 
 <h2>Design Notes From Jim</h2>
 
-<p>Part of the initial list of cards created in the summer of 2018. Never changed.</p>
+<p>Part of the initial list of cards created in the summer of 2018.</p>
 
 <p>Without Full Attack it is kind of weak card but it is a strong card when playing versus The Swarm considering the huge amount of Drones.</p>
 

@@ -20,6 +20,7 @@
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026:<br>Can now return a card that costs up to 4, up from 3.</li>
     <li>Buff in March 2021:<br>Now cost 0 instead of 1.</li>
     <li>February 2021:<br>Card created and entered playtesting.</li>
 </ul>
