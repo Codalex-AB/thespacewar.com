@@ -69,7 +69,7 @@ function show_cards_by_type(array $cards_data, array $cards, string $type) : voi
             }
             echo '&nbsp;</div>';
             echo "<img src=\"https://images.thespacewar.com/card-".$value['id'].".jpg\">";
-            echo "<a class='card-page-link' href='/cards/".$value['slug']."' target='_blank' rel='noopener' title='Open ".htmlspecialchars($value['name'], ENT_QUOTES)." card page' aria-label='Open ".htmlspecialchars($value['name'], ENT_QUOTES)." card page in a new tab'>&#8599;</a>";
+            echo "<a class='card-page-link' href='/cards/".$value['slug']."' target='_blank' rel='noopener' title='Open ".htmlspecialchars($value['name'], ENT_QUOTES)." card page' aria-label='Open ".htmlspecialchars($value['name'], ENT_QUOTES)." card page in a new tab'>i</a>";
             echo "<div><a href='javascript:void(0)' onclick=\"javascript:addRemoveCard(".$value['id'].", 'remove')\" id='remove-".$value['id']."' style='display:none;'>-</a></div>";
             echo "<div><span id='count-".$value['id']."'>";
             echo $cards[$value['id']] ?? 0;
@@ -225,11 +225,12 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         align-items:center;
         background:rgba(0, 0, 0, 0.85);
         border:1px solid rgba(255, 255, 255, 0.75);
-        border-radius:4px;
+        border-radius:50%;
         box-sizing:border-box;
         display:flex;
         font-family:Verdana, sans-serif;
         font-size:16px;
+        font-weight:bold;
         height:28px;
         justify-content:center;
         opacity:0;
@@ -504,7 +505,7 @@ function chooseCommander(id) {
         }
         echo '&nbsp;</div>';
         echo "<a href='javascript:void(0)' onclick='javascript:chooseCommander(".$commander['id'].")'><img id='commander-".$commander['id']."' src='https://images.thespacewar.com/commander-".$commander['id'].".png'></a>";
-        echo "<a class='card-page-link' href='/commanders/".$commander_slug."' target='_blank' rel='noopener' title='Open ".htmlspecialchars($commander['name'], ENT_QUOTES)." card page' aria-label='Open ".htmlspecialchars($commander['name'], ENT_QUOTES)." card page in a new tab'>&#8599;</a>";
+        echo "<a class='card-page-link' href='/commanders/".$commander_slug."' target='_blank' rel='noopener' title='Open ".htmlspecialchars($commander['name'], ENT_QUOTES)." card page' aria-label='Open ".htmlspecialchars($commander['name'], ENT_QUOTES)." card page in a new tab'>i</a>";
         echo "</div>";
     }
     ?>
