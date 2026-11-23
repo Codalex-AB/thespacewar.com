@@ -263,13 +263,143 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         width: 20px;
     }
     .bottom-bar {
-        font-size::17px;
+        align-items: center;
+        backdrop-filter: blur(14px);
+        background:
+            linear-gradient(135deg, rgba(25, 34, 52, 0.97), rgba(7, 11, 19, 0.97));
+        border: 1px solid rgba(138, 180, 248, 0.42);
+        border-radius: 14px;
+        bottom: 18px;
+        box-shadow:
+            0 14px 40px rgba(0, 0, 0, 0.65),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        box-sizing: border-box;
+        color: #eef4ff;
+        display: grid;
+        gap: 7px 14px;
+        grid-template-columns: minmax(170px, 1fr) auto;
+        overflow: hidden;
+        padding: 13px 15px 14px;
         position:fixed;
-        right:0;
-        bottom:0;
-        padding:5px 15px;
-        color:#333;
-        background:#f3f3ff;
+        right:18px;
+        width: min(390px, calc(100vw - 36px));
+        z-index: 1000;
+    }
+    .bottom-bar::before {
+        background: linear-gradient(90deg, #628fca, #b9f2ff 55%, #628fca);
+        content: "";
+        height: 2px;
+        left: 18px;
+        opacity: 0.9;
+        position: absolute;
+        right: 18px;
+        top: 0;
+    }
+    .deck-counter {
+        min-width: 0;
+    }
+    .deck-counter-label {
+        color: #aebbd0;
+        display: block;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 0.12em;
+        line-height: 1.2;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+    }
+    .deck-counter-value {
+        align-items: baseline;
+        display: flex;
+        gap: 7px;
+        line-height: 1;
+    }
+    #deckCount {
+        color: #ff7777;
+        font-size: 28px;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 14px rgba(255, 96, 96, 0.35);
+    }
+    .bottom-bar.is-size-valid #deckCount {
+        color: #72e9aa;
+        text-shadow: 0 0 14px rgba(75, 222, 145, 0.4);
+    }
+    .deck-requirement {
+        color: #8f9cb0;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    .deck-progress {
+        background: rgba(255, 255, 255, 0.09);
+        border-radius: 999px;
+        grid-column: 1 / -1;
+        height: 4px;
+        overflow: hidden;
+    }
+    .deck-progress-fill {
+        background: linear-gradient(90deg, #d95c68, #ff8a7a);
+        border-radius: inherit;
+        display: block;
+        height: 100%;
+        transition: width 0.2s ease, background 0.2s ease;
+        width: 0;
+    }
+    .bottom-bar.is-size-valid .deck-progress-fill {
+        background: linear-gradient(90deg, #42bc82, #78edb1);
+    }
+    .deck-status {
+        color: #b7c4d8;
+        font-size: 12px;
+        line-height: 1.25;
+    }
+    .bottom-bar.is-valid .deck-status {
+        color: #72e9aa;
+    }
+    .bottom-bar #save-button {
+        align-self: center;
+        background: linear-gradient(180deg, #4e7eb6, #315b8c);
+        border: 1px solid #8ab4f8;
+        border-radius: 7px;
+        box-shadow: 0 4px 14px rgba(35, 89, 145, 0.35);
+        color: #fff;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+        min-width: 112px;
+        padding: 9px 14px;
+        transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+    .bottom-bar #save-button:hover:not(:disabled) {
+        filter: brightness(1.15);
+        transform: translateY(-1px);
+    }
+    .bottom-bar #save-button:focus-visible {
+        outline: 2px solid #b9f2ff;
+        outline-offset: 3px;
+    }
+    .bottom-bar #save-button:disabled {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.15);
+        box-shadow: none;
+        color: #778397;
+        cursor: not-allowed;
+        opacity: 1;
+    }
+    .card-selection {
+        padding-bottom: 105px;
+    }
+    @media (max-width: 520px) {
+        .bottom-bar {
+            bottom: 10px;
+            right: 10px;
+            width: calc(100vw - 20px);
+        }
+        .bottom-bar #save-button {
+            min-width: 102px;
+        }
     }
     .selected-commander {
         padding:10px;
@@ -407,8 +537,28 @@ function applyCardCopyLimits() {
 function updateDeckValidity() {
     var validDeckSize = deckCount > 49 && deckCount < 71;
     var commanderSelected = document.getElementById('commander').value > 0;
-    document.getElementById('deckCount').style.color = validDeckSize ? 'green' : 'red';
-    document.getElementById('save-button').disabled = !(validDeckSize && commanderSelected);
+    var deckIsValid = validDeckSize && commanderSelected;
+    var bottomBar = document.querySelector('.bottom-bar');
+    var progressFill = document.getElementById('deck-progress-fill');
+    var status = document.getElementById('deck-status');
+    var saveButton = document.getElementById('save-button');
+
+    bottomBar.classList.toggle('is-size-valid', validDeckSize);
+    bottomBar.classList.toggle('is-valid', deckIsValid);
+    progressFill.style.width = Math.min(100, Math.max(0, deckCount / 50 * 100)) + '%';
+    saveButton.disabled = !deckIsValid;
+
+    if (deckCount < 50) {
+        status.textContent = 'Add ' + (50 - deckCount) + ' more card' + (deckCount === 49 ? '' : 's');
+    } else if (deckCount > 70) {
+        status.textContent = 'Remove ' + (deckCount - 70) + ' card' + (deckCount === 71 ? '' : 's');
+    } else if (!commanderSelected) {
+        status.textContent = 'Select a commander to continue';
+    } else {
+        status.textContent = 'Deck ready to save';
+    }
+
+    bottomBar.setAttribute('aria-label', 'Deck status: ' + deckCount + ' cards selected. ' + status.textContent + '.');
 }
 
 function addRemoveCard(id, action) {
@@ -462,10 +612,19 @@ function chooseCommander(id) {
 
 <form method="post" action="<?= $form_action_url ?>">
 
-<div class='bottom-bar'>
-    Cards selected: <strong style="color:red;" id="deckCount"><?=$total_cards ?? 0 ?></strong><br>
-    Requirement: 50-70<br>
-    <input type="submit" name='submit' id='save-button' disabled value="Save deck">
+<div class="bottom-bar" aria-label="Deck status">
+    <div class="deck-counter">
+        <span class="deck-counter-label">Cards selected</span>
+        <div class="deck-counter-value">
+            <strong id="deckCount"><?=$total_cards ?? 0 ?></strong>
+            <span class="deck-requirement">of 50&ndash;70 required</span>
+        </div>
+    </div>
+    <input type="submit" name="submit" id="save-button" disabled value="Save deck">
+    <div class="deck-progress" aria-hidden="true">
+        <span class="deck-progress-fill" id="deck-progress-fill"></span>
+    </div>
+    <span class="deck-status" id="deck-status" aria-live="polite">Checking deck&hellip;</span>
 </div>
 
 <p>Deck name:
@@ -532,6 +691,10 @@ function chooseCommander(id) {
 
 </form>
 
+<script>
+    updateDeckValidity();
+</script>
+
 
 <?php if ($edit_deck) { ?>
 
@@ -539,9 +702,6 @@ function chooseCommander(id) {
 
     var element = document.getElementById("commander-<?= $row['commander']?>");
     element.classList.add("selected-commander");
-
-    document.getElementById('deckCount').style.color = 'green';
-    document.getElementById('save-button').disabled = false;
 
     <?php foreach ($cards as $card_id => $card_count) {
         if ($card_count >= card_copy_limit((int) $card_id, (int) $row['commander'])) {
@@ -551,7 +711,6 @@ function chooseCommander(id) {
         echo "var x = document.getElementById('remove-' + ".$card_id.");";  
         echo "x.style.display = 'inline';";
         } ?>
-
     </script>
     
     <div style="margin-top: 50px; text-align: center; border-top: 1px solid #333; padding-top: 30px;">
