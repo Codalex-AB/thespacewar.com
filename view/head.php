@@ -84,8 +84,40 @@ hr {border:1px solid #2f4763}
 
 .big-checkmark {color:green;font-weight: bold;font-size: 180%;}
 
-a.big-button {font-size: 19px;background-color: green;text-decoration: none;padding: 5px 10px;border: 3px solid #7a7a7a;display: table;}
-a.big-button:hover {text-decoration: underline;}
+.big-button {
+  appearance: none;
+  display: table;
+  padding: 10px 18px;
+  border: 1px solid #62d697;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #258957 0%, #12633b 100%);
+  box-shadow: 0 4px 0 #093d25, 0 7px 18px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .18);
+  color: #fff;
+  font: 700 18px/1.25 Verdana, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.big-button:visited {color: #fff;}
+.big-button:hover {
+  border-color: #9aefbd;
+  background: linear-gradient(180deg, #2fa66b 0%, #187548 100%);
+  box-shadow: 0 4px 0 #093d25, 0 9px 24px rgba(21, 153, 87, .25), inset 0 1px rgba(255, 255, 255, .22);
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.big-button:active {
+  box-shadow: 0 1px 0 #093d25, 0 3px 10px rgba(0, 0, 0, .35), inset 0 1px 4px rgba(0, 0, 0, .2);
+  transform: translateY(3px);
+}
+.big-button:focus-visible {
+  outline: 3px solid #c6ffdc;
+  outline-offset: 4px;
+}
 
 /* https://embedresponsively.com/ */
 .embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; }
