@@ -110,6 +110,20 @@ function selected_constructed_deck_id() : int
     return (int) $cookie['deck_id'];
 }
 
+function select_constructed_deck(array $deck, array $cards) : void
+{
+    $deck_id = (int) $deck['id'];
+    $cookie_value = [
+        'deck_id' => $deck_id,
+        'deck_name' => $deck['deck_name'],
+        'commander' => (int) $deck['commander'],
+        'card_count' => (int) $deck['card_count'],
+        'cards' => $cards,
+        'hash' => md5($deck_id . $deck['commander'] . json_encode($cards) . SECRET_SALT_CONSTRUCTED_DECK),
+    ];
+    set_cookie('constructed_deck', json_encode($cookie_value), TIMESTAMP+(3600*24*100));
+}
+
 //////////////// End of functions ///////////////////
 
 if ($logged_in === []) {
@@ -120,6 +134,18 @@ if ($logged_in === []) {
 
 $pdo = PDOWrap::getInstance();
 
+if (isset($_POST['select_deck'])) {
+    $selected_id = filter_var($_POST['select_deck'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($selected_id !== false) {
+        $deck = $pdo->run("SELECT * FROM decks WHERE id = ? AND user_id = ? LIMIT 1", [$selected_id, $logged_in['id']])->fetch();
+        if ($deck) {
+            select_constructed_deck($deck, json_decode($deck['cards'], true));
+        }
+    }
+
+    header('Location: /account/deck', true, 303);
+    die();
+}
 
 if (isset($_GET['id'])) {
     $_GET['id'] = (int) $_GET['id'];
@@ -135,15 +161,7 @@ if (isset($_GET['id'])) {
     $total_cards = (int) $row['card_count'];
     $form_action_url = '/account/deck?id='.$deck_id; // Getting rid of the #edit after submit
 
-    $cookie_value['deck_id'] = $deck_id;
-    $cookie_value['deck_name'] = $row['deck_name'];
-    $cookie_value['commander'] = (int) $row['commander'];
-    $cookie_value['card_count'] = (int) $row['card_count'];
-    $cookie_value['cards'] = $cards;
-    $cards_json = json_encode($cards);
-    $cookie_value['hash'] = md5($deck_id . $row['commander'] . $cards_json . SECRET_SALT_CONSTRUCTED_DECK);
-    $cookie_value = json_encode($cookie_value);
-    set_cookie('constructed_deck', $cookie_value, TIMESTAMP+(3600*24*100));
+    select_constructed_deck($row, $cards);
 
     if (isset($_POST['delete_deck'])) {
         $pdo->run("DELETE FROM decks WHERE id = ? AND user_id = ?", [$deck_id, $logged_in['id']]);
@@ -406,13 +424,37 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         border:3px dashed #b7c9ff;
     }
     .account-deck-row {
-        clear: both;
+        align-items: center;
+        display: grid;
+        gap: 8px 16px;
+        grid-template-columns: auto minmax(0, 1fr);
         min-height: 120px;
         margin-bottom: 20px;
         box-sizing: border-box;
         padding: 10px;
         border: 3px solid transparent;
         border-radius: 10px;
+    }
+    .account-deck-row img {
+        height: 100px;
+    }
+    .account-deck-row h3 {
+        margin: 0 0 5px;
+        overflow-wrap: anywhere;
+    }
+    .account-deck-row p {
+        margin: 0;
+    }
+    .account-deck-row form {
+        grid-column: 2;
+    }
+    @media (min-width: 650px) {
+        .account-deck-row {
+            grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        .account-deck-row form {
+            grid-column: 3;
+        }
     }
     .account-deck-row.selected-play-deck {
         border-color: #8ab4f8;
@@ -463,14 +505,21 @@ if ($edit_deck) {
     foreach($result as $row) {
         $is_selected_deck = ((int) $row['id'] === $selected_deck_id);
         $selected_deck_class = $is_selected_deck ? ' selected-play-deck' : '';
-        echo "<div class='account-deck-row".$selected_deck_class."'><img src='https://images.thespacewar.com/commander-".$row['commander'].".png' style='height:100px;float:left;margin-right:20px;'>";
-        echo "<h3><a href='/account/deck?id=".$row['id']."'>".htmlspecialchars($row['deck_name'])."</a>";
+        $deck_name = htmlspecialchars($row['deck_name'], ENT_QUOTES);
+        echo "<div class='account-deck-row".$selected_deck_class."'><img src='https://images.thespacewar.com/commander-".$row['commander'].".png' alt=''>";
+        echo "<div><h3><a href='/account/deck?id=".$row['id']."'>".$deck_name."</a>";
         if ($is_selected_deck) {
             echo "<span class='selected-play-deck-label'>Selected to play</span>";
         }
         echo "</h3>";
         $visibility = $row['public'] == 1 ? '<span style="color:#6a6;">Public</span>' : '<span style="color:#a66;">Private</span>';
         echo "<p> ".$row['card_count']." cards, last edited: ".date('Y-m-d', $row['time_saved'])." | Visibility: ".$visibility."</p></div>";
+        if (!$is_selected_deck) {
+            echo "<form method='post' action='/account/deck'>";
+            echo "<button type='submit' name='select_deck' value='".$row['id']."' aria-label='Select to play: ".$deck_name."'>Select to play</button>";
+            echo "</form>";
+        }
+        echo "</div>";
     }
 
     require(ROOT.'view/footer.php');
