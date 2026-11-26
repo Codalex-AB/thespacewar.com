@@ -151,12 +151,11 @@ require(ROOT.'view/head.php');
         Duration upkeep: For each duration card you control, pay its action cost to keep it or discard it from play.
       </li>
       <li>
-        Spend actions to play cards from hand.
+        Spend actions to play cards from hand (unused actions are lost when the action phase ends).
       </li>
       <li>
         Station management (optional): Once per turn, you may either add 1 card from hand face down to a station row (max 7 total) OR move a station card to a different row. 
       </li>
-      <li>Unused actions are lost as the action phase ends.</li>
     </ul>
   </li>
 
@@ -231,7 +230,7 @@ require(ROOT.'view/head.php');
 
 <h2>Definitions / Keywords</h2>
 <p><strong>Ability</strong> – An action a spaceship card may perform instead of attacking.</p>
-<p><strong>Counter a card</strong> – To cancel a card as it is played. Ignore its text. It goes to the discard pile. Any costs paid to play it are lost.</p>
+<p><strong>Counter a card</strong> – To cancel a card as it is played from hand. Ignore its text. It goes to the discard pile. Any costs paid to play it are lost.</p>
 <p><strong>Counters</strong> – Some cards gain counters. Use a die to track the number of counters on that card.</p>
 <p><strong>Delayed</strong> – Ignore this card’s text box until the start of its owner’s next turn.</p>
 <p><strong>Discard</strong> – To move cards from a player’s hand to their discard pile. The owner chooses which cards are discarded unless stated to be random.</p>
@@ -247,5 +246,5 @@ require(ROOT.'view/head.php');
 <h2>Constructed Play (Optional)</h2>
 <p>
   In Constructed, each player uses their own custom deck.
-  Full Constructed rules are available here: <a href="/constructed">Constructed Play</a>.
+  Full rules are available on the <a href="/constructed">Constructed Play page</a>.
 </p>

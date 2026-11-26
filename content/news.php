@@ -7,11 +7,10 @@ require(ROOT.'view/head.php');
 
 <p>For more regular news with more images follow us on:<br> <a href="https://discord.gg/tv3DXqj" target="_blank">Discord</a> | <a href='https://www.facebook.com/TheSpaceWarCardGame' target="_blank">Facebook</a> | <a href='https://twitter.com/The_Space_War' target="_blank">Twitter</a> | <a href="https://www.reddit.com/r/TheSpaceWar/" target="_blank">Reddit</a></p>
 
-<h2>Current activities</h2>
+<h2>Current activities (November 2026)</h2>
 
 <ul>
-    <li>Adding the FINAL cards of <a href='/united-stars'>The United Stars</a> to the online game.</li>
-    <li>Enabling <a href='/constructed'>constructed play</a> online.</li>
+    <li>Final phase of playtesting and balancing of cards before physical printing.</li>
 </ul>
 
 
@@ -42,7 +41,11 @@ require(ROOT.'view/head.php');
 <h2>Completed</h2>
 
 <ul>
-    <li>New round of playtesting and balancing cards from Jim and Alvin. 24 cards changed. (August 2026)</li>
+    <li>New round of playtesting and balancing cards from Jim and Alvin. 35 cards changed, 1 new commander and 1 minor rule change (<a href='https://docs.google.com/document/d/1z6rVw5yxZKrYzlCQzQbdAJWfeOPLdk2CpISyT-wfEfA/edit?tab=t.0#heading=h.orsix3z4m1u7' targer="_blank">info</a>). (November 2026)</li>
+    <li>New round of playtesting and balancing cards from Jim and Alvin. 50 cards changed and 2 minor rule change (<a href='https://docs.google.com/document/d/1z6rVw5yxZKrYzlCQzQbdAJWfeOPLdk2CpISyT-wfEfA/edit?tab=t.0#heading=h.jpgg0d5qt7rg' targer="_blank">info</a>). (August-October 2026)</li>
+    <li>New round of playtesting and balancing cards from Jim and Alvin. 2 cards changed (<a href='https://docs.google.com/document/d/1z6rVw5yxZKrYzlCQzQbdAJWfeOPLdk2CpISyT-wfEfA/edit?tab=t.0#heading=h.jpgg0d5qt7rg' targer="_blank">info</a>). (May 2026)</li>
+    <li>New round of playtesting and balancing cards from Jim and Alvin. 22 cards changed (<a href='https://docs.google.com/document/d/1z6rVw5yxZKrYzlCQzQbdAJWfeOPLdk2CpISyT-wfEfA/edit?tab=t.0#heading=h.lob2dzygksh5' targer="_blank">info</a>). (January 2026)</li>
+    <li>New round of playtesting and balancing cards from Jim and Alvin. 39 cards changed  and 1 minor rule change (<a href='https://docs.google.com/document/d/1z6rVw5yxZKrYzlCQzQbdAJWfeOPLdk2CpISyT-wfEfA/edit?tab=t.0#heading=h.prtuq9vv3gm3' targer="_blank">info</a>). (August-December 2025)</li>
     <li>Jim learned how to prepare the card images for printing. (February 2025)</li>
     <li>New round of playtesting and balancing cards from Jim and Alvin. 22 cards changed. (January 2025)</li>
     <li>Jim and Alvin are once again going over the game, playtesting and balancing all cards with new eyes. This resulted in a new very good rule change to add Life Points to commanders and changes to 41 cards. (August - December 2025)</li>

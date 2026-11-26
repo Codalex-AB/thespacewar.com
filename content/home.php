@@ -21,7 +21,7 @@ require(ROOT.'view/head.php');
 <?php } ?>
 
 <?php if ($logged_in == []) { ?>
-    <h3 style="margin:10px auto 0 auto;text-align: center;border:2px solid #555;padding:14px;display: table;background-color:#1e1e1e85">🚀 The first 5000 users receives 200 credits free 🚀</h3>
+    <h3 style="margin:30px auto 0 auto;text-align: center;border:2px solid #555;padding:14px;display: table;background-color:#1e1e1e85">🚀 The first 5000 users receives 200 credits free 🚀</h3>
 
     <?php if ( isset( $_COOKIE['referrer'] ) && is_numeric( $_COOKIE['referrer'] ) ) {
         $pdo = PDOWrap::getInstance();

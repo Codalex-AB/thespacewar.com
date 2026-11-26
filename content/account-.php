@@ -67,6 +67,10 @@ Read this first: alpha testing for desktop and tablets with focus on the browser
 <!--<p>Please <a href="https://forms.gle/NqFNyWurCAP9GaZCA" target="_blank">take our survey</a>, you are the best :)</p>-->
 
 
+<h2>Constructed Play</h2>
+
+<p><a href="/account/deck" class='big-button'>Create or select your deck</a></p>
+
 
 <h2>Your Referrers</h2>
 
@@ -245,11 +249,6 @@ if (isset($array)) {
 }
 ?>
 
-
-
-<h2>Deck Building</h2>
-
-<p><a href="/account/deck" class='big-button'>Create your Deck</a></p>
 
 
 <h2>Log offline play</h2>

@@ -7,8 +7,6 @@ include(ROOT.'view/head.php');
 
 <p>The Space War is a new card game similar to Hearthstone and Magic the Gathering but with a list of improvements. See more about the game <a href='/'>on the homepage</a>.</p>
 
-<p>We offer a <strong>40% lifetime commission</strong> of all sales of your referrals. Register your free account and use your unique referral link when promoting this website.</p>
-
 <p>People registering using your referral link will receive 50 credits which is nice for you to offer them. You will also receive credits (10 + 10%).</p>
 
 <h2>Your referrers and your referral link</h2>

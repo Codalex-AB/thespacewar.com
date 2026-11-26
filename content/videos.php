@@ -5,6 +5,8 @@ require(ROOT.'view/head.php');
 
 <h1>Videos</h1>
 
+<p>The videos are old. Cards has changed since then. New videos will be created when I have the time.</p>
+
 <h2>What is The Space War card game and why do I think it is an amazing game?</h2>
 
 <div class='embed-container'><iframe src='https://www.youtube-nocookie.com/embed/BLWPF9-y958' frameborder='0' allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>

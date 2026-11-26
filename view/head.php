@@ -334,8 +334,8 @@ img.big:hover, img.extra-big:hover {transform:none;box-shadow:0 0 11px 5px #666;
 <section class="nav no-print">
   <nav class="link-effect">
     <a href="/" <?php if(URL == '') echo ' class="active" ' ?>><span>Home</span></a>
-    <a href="/videos" <?php if(URL == 'videos') echo ' class="active" ' ?>><span>Videos</span></a>
     <a href="/play" <?php if(URL == 'play') echo ' class="active" ' ?>><span>Play</span></a>
+    <a href="/videos" <?php if(URL == 'videos') echo ' class="active" ' ?>><span>Videos</span></a>
     <a href="/cards/" <?php if(URL == 'cards/') echo ' class="active" ' ?>><span>The Cards</span></a>
     <a href="/rules" <?php if(URL == 'rules') echo ' class="active" ' ?>><span>How to play</span></a>
     <a href="/leaderboard" <?php if(URL == 'leaderboard') echo ' class="active" ' ?>><span>Leaderboard</span></a>

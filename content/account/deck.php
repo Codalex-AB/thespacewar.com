@@ -490,7 +490,7 @@ if ($edit_deck) {
 <p>This is for playing in the constructed play format (coming soon online).</p>
 
 <ul>
-    <li>Maximum of 3 copies of each card, or 4 with Keve Bakins, except Drone which you can have 10 copies of.</li>
+    <li>Maximum of 3 copies of each card, or 4 with commander Keve Bakins, except Drone which you can have 10 copies of.</li>
     <li>Select any commander for your deck.</li>
     <li>Deck size must be between 50 and 70 cards.</li>
     <li>The dots above the cards indicates if you have copies with Silver, Gold or Diamond frame. See more <a href="/account/your-cards">on this page</a>.</li>

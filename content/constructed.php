@@ -7,14 +7,14 @@ include(ROOT.'view/head.php');
 
 <p>Constructed means that you play with your own deck that you have created.</p>
 
-<p>You can play The Space War in a constructed format, both offline and online (online coming soon). <a href='/account/deck'>Create your constructed decks on this page</a>. See also <a href='/match'>Rules for an Official Match</a>.</p>
+<p>You can play The Space War in a constructed format, both offline and online. <a href='/account/deck'>Create your constructed decks on this page</a>. See also <a href='/match'>Rules for an Official Match</a>.</p>
 
 <h2>Constructed Rules</h2>
 
 <ol>
     <li>You may include any published cards from any of the decks to make your own unique deck.</li>
-    <li>Maximum of 3 copies of each card, or 4 with Keve Bakins, except Drone which you can have 10 copies of.</li>
-    <li>Select any commander for your deck.</li>
+    <li>Maximum of 3 copies of each card, or 4 with commander Keve Bakins, except Drone which you can have 10 copies of.</li>
+    <li>Select any commander for your deck, but only one instead of five, unlike in preconstructed decks.</li>
     <li>Deck size must be between 50 and 70 cards.</li>
     <li>Proxies (cards printed from this site) are ok when playing, even in official tournaments (as long as card sleeves are used).</li>
 </ol>
@@ -37,6 +37,8 @@ include(ROOT.'view/head.php');
 
 
 <h2>Videos</h2>
+
+<p>These videos are old. New ones will be created when there is time.</p>
 
 
 <div class='embed-container'><iframe src='https://www.youtube-nocookie.com/embed/c6Z8PFVl4os' frameborder='0' allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
