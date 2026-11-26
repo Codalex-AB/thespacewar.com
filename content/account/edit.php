@@ -125,70 +125,53 @@ if (isset($errors)) {
 
 <h1>Account Edit</h1>
 
-<form method="post" action="/account/edit">
-
-<label>Username:</label><br>
-<input type="text" name="username" required minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" placeholder='Username' value="<?=$a['username']?>" title="Numbers or letters only. Minimum 3 characters."><br>
-
-<label>Email:</label><br>
-<input type="email" name="email" required placeholder='Email' value='<?=$a['email']?>'><br>
-
-<label>Current Password:</label><br>
-<input type="password" name="password" required minlength="5" placeholder='Current password' value='<?=$_POST['password'] ?? ''?>' title="Minimum 5 characters."><br>
-
-<label>New Password (write to change):</label><br>
-<input type="password" name="new_password" minlength="5" placeholder='New password' value='<?=$_POST['new_password'] ?? ''?>' title="Minimum 5 characters."><br>
-<label>Repeat password (write to change):</label><br>
-<input type="password" name="new_password2" minlength="5" placeholder='Repeat new password' value='<?=$_POST['new_password2'] ?? ''?>' title="Minimum 5 characters."><br>
-<label>Receive monthly emails about tournaments, prices etc:</label><br>
-<input type="checkbox" name='newsletter' id="newsletter" onclick="switchSmiley()" value="1" <?php if ($a['newsletter'] == 1) echo 'checked' ?>> 
-<?php if ($a['newsletter'] == 1) {
-    echo '<span id="sad_smiley" style="display:none">😟 😢</span><span id="happy_smiley" style="display:inline">😃 👍</span>';
-} else {
-    echo '<span id="sad_smiley" style="display:inline">😟 😢</span><span id="happy_smiley" style="display:none">😃 👍</span>';
-} ?>
-<br>
-
-<label>Country you want to represent:</label><br>
-<select name='country'>
-<?php
-
-foreach ($country_array as $code => $name) {
-    echo "<option value='".$code."'";
-    if (isset($_POST['country']) && $_POST['country'] === $code) {
-        echo ' selected';
-    } elseif ($a['country'] === strtolower($code) && !isset($_POST['country'])) {
-        echo ' selected';
-    }
-    echo ">".$name."</option>";
-}
-?>
-</select><br>
-
-<?php if (!is_numeric($a['referrer']) && ($a['referrer'] == '' || strpos($a['referrer'], '.'))) {
-    // For example fbad1 is a refferer coming from facebook ads that we don't want overwritten ?>
-    <label>Optional: Referrer (did another user tell you about The Space War?):</label><br>
-    <input type="text" name="referrer" value="<?=$_POST['referrer'] ?? ''?>" minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" placeholder='Username of who told you about the game' title="Numbers or letters only. Minimum 3 characters."><br>
-<?php  } ?>
-
-<label>Optional: Your Twitter username:</label><br>
-<input type="text" name="twitter" value="<?=$a['twitter'] ?>" minlength="3" maxlength="15" pattern="[a-zA-Z0-9_]+" placeholder='Twitter username' title="Not a valid Twitter username."><br>
-
-<input type="submit" name="save" value="Save" style="width:300px;margin-top:40px;">
+<form method="post" action="/account/edit" class="form-panel">
+    <div class="form-field">
+        <label for="account-username">Username</label>
+        <input id="account-username" type="text" name="username" autocomplete="username" required minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" title="3–15 letters or numbers" value="<?=$a['username']?>" aria-describedby="account-username-hint">
+        <span class="form-hint" id="account-username-hint">3–15 letters or numbers.</span>
+    </div>
+    <div class="form-field">
+        <label for="account-email">Email</label>
+        <input id="account-email" type="email" name="email" autocomplete="email" required value="<?=htmlspecialchars($a['email'], ENT_QUOTES)?>">
+    </div>
+    <div class="form-field">
+        <label for="account-password">Current password</label>
+        <input id="account-password" type="password" name="password" autocomplete="current-password" required minlength="5" value="<?=htmlspecialchars($_POST['password'] ?? '', ENT_QUOTES)?>">
+    </div>
+    <div class="form-field">
+        <label for="account-new-password">New password (optional)</label>
+        <input id="account-new-password" type="password" name="new_password" autocomplete="new-password" minlength="5" value="<?=htmlspecialchars($_POST['new_password'] ?? '', ENT_QUOTES)?>" aria-describedby="account-new-password-hint">
+        <span class="form-hint" id="account-new-password-hint">Minimum 5 characters.</span>
+    </div>
+    <div class="form-field">
+        <label for="account-password-confirmation">Repeat new password</label>
+        <input id="account-password-confirmation" type="password" name="new_password2" autocomplete="new-password" minlength="5" value="<?=htmlspecialchars($_POST['new_password2'] ?? '', ENT_QUOTES)?>">
+    </div>
+    <div class="form-field">
+        <label for="account-country">Country you want to represent</label>
+        <select id="account-country" name="country" autocomplete="country">
+            <?php foreach ($country_array as $code => $name) { ?>
+                <option value="<?=$code?>" <?=(isset($_POST['country']) ? $_POST['country'] === $code : $a['country'] === strtolower($code)) ? 'selected' : ''?>><?=$name?></option>
+            <?php } ?>
+        </select>
+    </div>
+    <label class="form-check">
+        <input type="checkbox" name="newsletter" value="1" <?=$a['newsletter'] == 1 ? 'checked' : ''?>>
+        <span>Receive monthly emails about tournaments and prices</span>
+        <span class="unchecked-icon" aria-hidden="true">😟 😢</span>
+        <span class="checked-icon" aria-hidden="true">😃 👍</span>
+    </label>
+    <?php if (!is_numeric($a['referrer']) && ($a['referrer'] == '' || strpos($a['referrer'], '.'))) {
+        // For example fbad1 is a refferer coming from facebook ads that we don't want overwritten ?>
+        <div class="form-field">
+            <label for="account-referrer">Referrer username (optional)</label>
+            <input id="account-referrer" type="text" name="referrer" value="<?=htmlspecialchars($_POST['referrer'] ?? '', ENT_QUOTES)?>" minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" title="3–15 letters or numbers">
+        </div>
+    <?php } ?>
+    <div class="form-field">
+        <label for="account-twitter">Twitter username (optional)</label>
+        <input id="account-twitter" type="text" name="twitter" value="<?=htmlspecialchars($a['twitter'] ?? '', ENT_QUOTES)?>" minlength="3" maxlength="15" pattern="[a-zA-Z0-9_]+" title="Not a valid Twitter username.">
+    </div>
+    <input type="submit" name="save" value="Save">
 </form>
-
-
-<script>
-function switchSmiley() {
-  var checkBox = document.getElementById("newsletter");
-  var sad_smiley = document.getElementById("sad_smiley");
-  var happy_smiley = document.getElementById("happy_smiley");
-  if (checkBox.checked == true){
-    sad_smiley.style.display = "none";
-    happy_smiley.style.display = "inline";
-  } else {
-     sad_smiley.style.display = "inline";
-     happy_smiley.style.display = "none";
-  }
-}
-</script>

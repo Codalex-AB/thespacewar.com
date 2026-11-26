@@ -256,28 +256,16 @@ if (isset($array)) {
 
 <p>Did you win? Then have the looser to login and log the match here for it to be recorded.</p>
 
-<style>
-    table.log-offline {border: 2px solid #666;background-color: #1c1c1c;padding: 2px 50px;margin: 20px auto;font-size: 17px;width: 600px;max-width: 90%}
-    table.log-offline input {width:150px;}
-    @media (max-width: 900px) { /* Mobile */
-        table.log-offline {padding: 2px 10px;}
-        table.log-offline input {width:100px;}
-    }
-</style>
-
-<form action='/log-game' method='post'>
-    <table cellpadding="10" class="log-offline">
-        <tr><td>
-    <label>Winner is:</label><br>
-    <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder='Username' value="<?=$a['username'] ?? ''?>" title="Numbers or letters only. Minimum 3 characters.">
-    </td><td>
-    <label>Date played:</label><br>
-    <input type="text" name="date" required length="10" pattern="[0-9-]+" value="<?= date('Y-m-d') ?>" title="Write the date in the format yyyy-mm-dd" style="width:100px;">
-    </td><td>
-    <label>&nbsp;</label><br>
-    <input type="submit" name="log_game" value="Save" style="width:70px;">
-    </td></tr>
-    </table>
+<form action="/log-game" method="post" class="form-panel form-inline">
+    <div class="form-field">
+        <label for="offline-winner">Winner’s username</label>
+        <input id="offline-winner" type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" value="<?=$a['username'] ?? ''?>" title="Numbers or letters only. Minimum 3 characters.">
+    </div>
+    <div class="form-field">
+        <label for="offline-date">Date played</label>
+        <input id="offline-date" type="date" name="date" required value="<?=date('Y-m-d')?>">
+    </div>
+    <input type="submit" name="log_game" value="Save">
 </form>
 
 <p>It is of course also perfectly fine to play casually without logging the matches. Please agree before starting to play if the match should be logged or not.</p>

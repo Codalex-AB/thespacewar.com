@@ -627,11 +627,17 @@ function chooseCommander(id) {
     <span class="deck-status" id="deck-status" aria-live="polite">Checking deck&hellip;</span>
 </div>
 
-<p>Deck name:
-<input type="text" style="width:300px" name="deck_name" required maxlength="25" value="<?=htmlspecialchars($row['deck_name'] ?? '', ENT_QUOTES)?>"> (up to 25 characters)
-<br>
-<label style="cursor:pointer;"><input type="checkbox" name="public" value="1" <?= (isset($row['public']) && $row['public'] == 1) ? 'checked' : '' ?> style="width:auto;margin-bottom:0px;"> Make this deck public</label>
-</p>
+<div class="form-panel">
+    <div class="form-field">
+        <label for="deck-name">Deck name</label>
+        <input id="deck-name" type="text" name="deck_name" required maxlength="25" value="<?=htmlspecialchars($row['deck_name'] ?? '', ENT_QUOTES)?>" aria-describedby="deck-name-hint">
+        <span class="form-hint" id="deck-name-hint">Up to 25 characters.</span>
+    </div>
+    <label class="form-check">
+        <input type="checkbox" name="public" value="1" <?= (isset($row['public']) && $row['public'] == 1) ? 'checked' : '' ?>>
+        Make this deck public
+    </label>
+</div>
 
 <div class="card-selection">
 
@@ -715,7 +721,7 @@ function chooseCommander(id) {
     
     <div style="margin-top: 50px; text-align: center; border-top: 1px solid #333; padding-top: 30px;">
         <form method="post" action="<?= $form_action_url ?>" onsubmit="return confirm(<?= htmlspecialchars(json_encode('Are you sure you want to delete this deck ('.$row['deck_name'].')? This action cannot be undone.'), ENT_QUOTES) ?>);">
-            <input type="submit" name="delete_deck" value="Delete this deck" style="background-color: darkred; color: white; border: 2px solid red; font-size: 16px; padding: 5px 15px; cursor: pointer;">
+            <input type="submit" name="delete_deck" value="Delete this deck" class="form-danger">
         </form>
     </div>
 

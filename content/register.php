@@ -126,59 +126,49 @@ if (isset($errors)) {
     }
 } ?>
 
-<form method="post" action="/register" class="form">
+<form method="post" action="/register" class="form-panel">
 <?php if (isset($username_available) && $username_available) { ?>
-    <div class="good">The username <strong><?=$_POST['username']?></strong> is currently available. Create your account now.</div>
+    <div class="good" role="status">The username <strong><?=$_POST['username']?></strong> is available.</div>
     <input type="hidden" name="username" value="<?=$_POST['username']?>">
 <?php } else { ?>
-    <label>Username:</label><br>
-    <?php if (isset($username_available) && $username_available == false) { ?>
-        (The username <strong><?=$_POST['username']?></strong> is already taken).<br>
+    <?php if (isset($username_available) && !$username_available) { ?>
+        <div class="error" role="alert">The username <strong><?=$_POST['username']?></strong> is already taken.</div>
     <?php } ?>
-    <input type="text" name="username" required minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" placeholder='Username' value="<?=$a['username'] ?? ''?>" title="Numbers or letters only. Minimum 3 characters."><br>
+    <div class="form-field">
+        <label for="register-username">Username</label>
+        <input id="register-username" type="text" name="username" autocomplete="username" required minlength="3" maxlength="15" pattern="[a-zA-Z0-9]+" title="3–15 letters or numbers" value="<?=$a['username'] ?? ''?>" aria-describedby="register-username-hint">
+        <span class="form-hint" id="register-username-hint">3–15 letters or numbers.</span>
+    </div>
 <?php } ?>
-<label>Email:</label><br>
-<input type="email" name="email" required placeholder='Email' value='<?=$a['email'] ?? ''?>'><br>
-<label>Password:</label><br>
-<input type="password" name="password" required minlength="5" placeholder='Password' value='<?=$password_form ?? ''?>' title="Minimum 5 characters."><br>
-<label>Repeat password:</label><br>
-<input type="password" name="password2" required minlength="5" placeholder='Repeat password' value='<?=$password_form ?? ''?>' title="Minimum 5 characters."><br>
-<label>Receive monthly emails about tournaments, prices, kickstarter launch etc:</label><br>
-<input type="checkbox" id="newsletter" onclick="switchSmiley()" name='newsletter' value="1" <?php if (isset($_POST['newsletter'])) echo 'checked' ?>> <span id="sad_smiley" style="display:inline">😟 😢</span><span id="happy_smiley" style="display:none">😃 👍</span><br>
-
-<label>Country you want to represent:</label><br>
-<select name='country'>
-<?php
-
-foreach ($country_array as $code => $name) {
-    echo "<option value='".$code."'";
-    if (isset($_POST['country']) && $_POST['country'] === $code) {
-        echo ' selected';
-    } elseif ($_SERVER['HTTP_CF_IPCOUNTRY'] === $code && !isset($_POST['country'])) {
-        echo ' selected';
-    }
-    echo ">".$name."</option>";
-}
-?>
-</select><br>
-<input type="submit" name="register" value="Create Account">
+    <div class="form-field">
+        <label for="register-email">Email</label>
+        <input id="register-email" type="email" name="email" autocomplete="email" required value="<?=htmlspecialchars($a['email'] ?? '', ENT_QUOTES)?>">
+    </div>
+    <div class="form-field">
+        <label for="register-password">Password</label>
+        <input id="register-password" type="password" name="password" autocomplete="new-password" required minlength="5" value="<?=htmlspecialchars($password_form ?? '', ENT_QUOTES)?>" aria-describedby="register-password-hint">
+        <span class="form-hint" id="register-password-hint">Minimum 5 characters.</span>
+    </div>
+    <div class="form-field">
+        <label for="register-password-confirmation">Repeat password</label>
+        <input id="register-password-confirmation" type="password" name="password2" autocomplete="new-password" required minlength="5" value="<?=htmlspecialchars($password_form ?? '', ENT_QUOTES)?>">
+    </div>
+    <div class="form-field">
+        <label for="register-country">Country you want to represent</label>
+        <select id="register-country" name="country" autocomplete="country">
+            <?php foreach ($country_array as $code => $name) { ?>
+                <option value="<?=$code?>" <?=(($_POST['country'] ?? $_SERVER['HTTP_CF_IPCOUNTRY'] ?? null) === $code) ? 'selected' : ''?>><?=$name?></option>
+            <?php } ?>
+        </select>
+    </div>
+    <label class="form-check">
+        <input type="checkbox" name="newsletter" value="1" <?=isset($_POST['newsletter']) ? 'checked' : ''?>>
+        <span>Receive monthly emails about tournaments, prices, and the Kickstarter launch</span>
+        <span class="unchecked-icon" aria-hidden="true">😟 😢</span>
+        <span class="checked-icon" aria-hidden="true">😃 👍</span>
+    </label>
+    <input type="submit" name="register" value="Create Account">
 </form>
-
-
-<script>
-function switchSmiley() {
-  var checkBox = document.getElementById("newsletter");
-  var sad_smiley = document.getElementById("sad_smiley");
-  var happy_smiley = document.getElementById("happy_smiley");
-  if (checkBox.checked == true){
-    sad_smiley.style.display = "none";
-    happy_smiley.style.display = "inline";
-  } else {
-     sad_smiley.style.display = "inline";
-     happy_smiley.style.display = "none";
-  }
-}
-</script>
 
 
 <?php

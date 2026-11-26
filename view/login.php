@@ -36,17 +36,22 @@ include(ROOT.'view/head.php');
 
 <?php
 if (isset($_POST['login'])) {
-    echo '<div class="error">Invalid or wrong email/username/password ...</div>';
+    echo '<div class="error" role="alert">Invalid or wrong email/username/password ...</div>';
 }
 ?>
 
-<form method="post" action="">
-<label>Username or email:</label><br>
-<input type="text" name="username_or_email" required placeholder='Username or email'> (<a href='/register'>Register account</a>)<br>
-
-<label>Password:</label><br>
-<input type="password" name="password" required placeholder='Password'> (<a href='/forgot-password'>Forgot password?</a>)<br>
-
-
-<input type="submit" name="login" value="Login"><br>
+<form method="post" action="" class="form-panel">
+    <div class="form-field">
+        <label for="login-username">Username or email</label>
+        <input id="login-username" type="text" name="username_or_email" autocomplete="username" required>
+    </div>
+    <div class="form-field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+    </div>
+    <input type="submit" name="login" value="Login">
+    <div class="form-links">
+        <a href="/register">Register account</a>
+        <a href="/forgot-password">Forgot password?</a>
+    </div>
 </form>

@@ -91,27 +91,30 @@ if (isset($_POST['save'])) {
 
 ?>
 
-<form method="post" action="/forgot-password">
+<h1><?= isset($_GET['id']) ? 'Change your password' : 'Forgot Password' ?></h1>
 
+<form method="post" action="/forgot-password" class="form-panel">
 <?php if (isset($_GET['id'])) { ?>
-
-    <h1>Change your password</h1>
-    <label>New Password:</label><br>
-    <input type="password" name="password" required minlength="5" placeholder='Password' value='' title="Minimum 5 characters."><br>
-    <label>Repeat new password:</label><br>
-    <input type="password" name="password2" required minlength="5" placeholder='Repeat password' value='' title="Minimum 5 characters."><br>
+    <div class="form-field">
+        <label for="reset-password">New password</label>
+        <input id="reset-password" type="password" name="password" autocomplete="new-password" required minlength="5" aria-describedby="reset-password-hint">
+        <span class="form-hint" id="reset-password-hint">Minimum 5 characters.</span>
+    </div>
+    <div class="form-field">
+        <label for="reset-password-confirmation">Repeat new password</label>
+        <input id="reset-password-confirmation" type="password" name="password2" autocomplete="new-password" required minlength="5">
+    </div>
     <input type="hidden" name="id" value="<?=$_GET['id']?>">
     <input type="hidden" name="hash" value="<?=$_GET['hash']?>">
     <input type="hidden" name="limit" value="<?=$_GET['limit']?>">
     <input type="submit" name="save" value="Save new password">
 
 <?php } else { ?>
-
-    <h1>Forgot Password</h1>
-    <label>Email:</label><br>
-    <input type="email" name="email" required> <br>
-    <input type="submit" name="reset" value="Send a password reset email">
-
+    <div class="form-field">
+        <label for="reset-email">Email</label>
+        <input id="reset-email" type="email" name="email" autocomplete="email" required>
+    </div>
+    <button type="submit" name="reset" value="Send a password reset email">Send a password reset email</button>
 <?php } ?>
 
 </form>

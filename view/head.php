@@ -58,14 +58,84 @@ table tr:nth-child(odd) { background: #1c1c1c;}
 table td, table th {padding:9px 10px;}
 table th {text-align:left;}
 .cards table {width:50%;}
-input, textarea, select {padding: 7px;margin-bottom: 15px;}
-input[type="text"], input[type="email"], input[type="password"], textarea, select {width:50%;background-color:#eee;border:2px solid #a0a0a0;font-size:18px;}
-input[type="submit"] {font-size: 18px;}
-<?php if(URL === 'register') { ?> 
-.form {background-color: #333;padding: 20px 54px 30px 35px;max-width: 391px;margin: auto;}
-.form input .form textarea, .form select {width:100%;}
-.form input[type="submit"] {margin:20px auto 0 auto;display:block;}
-<?php } ?> 
+
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+       input[type="password"], input[type="date"], input[type="number"], textarea, select) {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #647c9b;
+  border-radius: 7px;
+  background-color: #111b28;
+  color: #f3f6fc;
+  color-scheme: dark;
+  font: inherit;
+  font-size: max(1em, 16px);
+  line-height: 1.35;
+}
+:where(input, textarea)::placeholder {color: #a9b9ce; opacity: 1;}
+textarea {min-height: 7rem; resize: vertical;}
+select {cursor: pointer;}
+:where(input[type="checkbox"], input[type="radio"]) {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: #85c4ff;
+  cursor: pointer;
+}
+:where(input, select, textarea, button):focus-visible {
+  outline: 2px solid #9cd2ff;
+  outline-offset: 3px;
+}
+:where(button, input[type="submit"], input[type="button"]):not(.big-button) {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 17px;
+  border: 1px solid #75abdc;
+  border-radius: 7px;
+  background: linear-gradient(#285785, #1a3c60);
+  color: #f5f9ff;
+  font: 700 max(1em, 16px)/1.35 Verdana, sans-serif;
+  cursor: pointer;
+}
+:where(button, input[type="submit"], input[type="button"]):not(.big-button):enabled:hover {
+  background: #326498;
+}
+:where(input, select, textarea, button):disabled {cursor: not-allowed; opacity: .65;}
+
+.form-panel {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 32rem;
+  margin: 0 auto 24px;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid #364d69;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #182535, #101720);
+  box-shadow: 0 12px 28px #0005;
+  text-align: left;
+}
+.form-field {display: grid; gap: 6px; min-width: 0;}
+.form-field > label {color: #e0eaf8; font-size: .9rem; font-weight: 700;}
+.form-field > :where(input, select, textarea) {width: 100%;}
+.form-hint, .form-links {color: #b8c9de; font-size: .875rem;}
+.form-links {display: flex; flex-wrap: wrap; gap: 6px 18px;}
+.form-check {display: flex; align-items: center; gap: 10px; font-size: .875rem; cursor: pointer;}
+.form-check > input {flex: none;}
+.form-check :is(.checked-icon, .unchecked-icon) {white-space: nowrap;}
+.form-check .checked-icon,
+.form-check > input:checked ~ .unchecked-icon {display: none;}
+.form-check > input:checked ~ .checked-icon {display: inline;}
+.form-inline {display: flex; flex-wrap: wrap; align-items: end; gap: 12px;}
+.form-inline > :where(input[type="text"], .form-field) {flex: 1 1 11rem; min-width: 0;}
+.form-inline > :where(button, input[type="submit"]) {flex: 1 0 auto;}
+:is(button, input[type="submit"]).form-danger {border-color: #e58f95; background: #572933;}
+:is(button, input[type="submit"]).form-danger:enabled:hover {background: #783744;}
+.form-panel :is(.error, .good) {margin: 0;}
 .print {display:none;}
 hr {border:1px solid #2f4763}
 .footer, .footer-cta {max-width:500px;margin:auto;text-align: center;}
@@ -79,8 +149,9 @@ hr {border:1px solid #2f4763}
 
 .nobr {white-space: nowrap;}
 .login {float:right;margin-bottom: 20px;}
-.error {border:3px solid red;padding:10px;color:red;margin: 30px}
-.good {border:3px solid #74d474;padding:10px;color:#74d474;margin: 30px}
+.error, .good {max-width: 32rem; box-sizing: border-box; margin: 20px auto; padding: 10px 14px; border: 1px solid; border-radius: 7px;}
+.error {border-color: #b9626a; background: #381c24; color: #ffc2c7;}
+.good {border-color: #528a73; background: #163127; color: #b8f0d2;}
 
 .big-checkmark {color:green;font-weight: bold;font-size: 180%;}
 

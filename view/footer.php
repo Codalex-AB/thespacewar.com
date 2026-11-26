@@ -8,8 +8,8 @@
     <?php if (!isset($logged_in) || $logged_in == []) { ?>
         <div class="footer-cta no-print">
             <p>Enter a username to play for free:</p>
-            <form method="post" action="/register">
-                <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder='Username' title="Numbers or letters only. Minimum 3 characters.">
+            <form method="post" action="/register" class="form-inline">
+                <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder="Username" aria-label="Username" title="Numbers or letters only. Minimum 3 characters.">
                 <input type="submit" name="check" value="Play">
             </form>
         </div>
