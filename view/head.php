@@ -156,38 +156,45 @@ hr {border:1px solid #2f4763}
 .big-checkmark {color:green;font-weight: bold;font-size: 180%;}
 
 .big-button {
+  --button-accent: #8ab4f8;
   appearance: none;
-  display: table;
-  padding: 10px 18px;
-  border: 1px solid #62d697;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #258957 0%, #12633b 100%);
-  box-shadow: 0 4px 0 #093d25, 0 7px 18px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .18);
-  color: #fff;
-  font: 700 18px/1.25 Verdana, sans-serif;
-  letter-spacing: .02em;
+  box-sizing: border-box;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 11px 22px;
+  border: 1px solid #526c91;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--button-accent), var(--button-accent)) left 4px top 4px / 8px 1px,
+    linear-gradient(var(--button-accent), var(--button-accent)) left 4px top 4px / 1px 8px,
+    linear-gradient(var(--button-accent), var(--button-accent)) right 4px bottom 4px / 8px 1px,
+    linear-gradient(var(--button-accent), var(--button-accent)) right 4px bottom 4px / 1px 8px,
+    linear-gradient(180deg, #1d2c42, #0b111c);
+  background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgba(185, 242, 255, .14);
+  color: #eaf4ff;
+  font: 700 16px/1.35 Verdana, sans-serif;
+  letter-spacing: .08em;
   text-align: center;
   text-decoration: none;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
-.big-button:visited {color: #fff;}
-.big-button:hover {
-  border-color: #9aefbd;
-  background: linear-gradient(180deg, #2fa66b 0%, #187548 100%);
-  box-shadow: 0 4px 0 #093d25, 0 9px 24px rgba(21, 153, 87, .25), inset 0 1px rgba(255, 255, 255, .22);
+.big-button:hover:not(:disabled), .big-button:focus-visible {
+  --button-accent: #b9f2ff;
+  border-color: var(--button-accent);
+  box-shadow: inset 0 0 14px rgba(138, 180, 248, .22), 0 0 12px rgba(138, 180, 248, .25);
   color: #fff;
-  text-decoration: none;
-  transform: translateY(-1px);
 }
-.big-button:active {
-  box-shadow: 0 1px 0 #093d25, 0 3px 10px rgba(0, 0, 0, .35), inset 0 1px 4px rgba(0, 0, 0, .2);
-  transform: translateY(3px);
+.big-button:active:not(:disabled) {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .7);
 }
 .big-button:focus-visible {
-  outline: 3px solid #c6ffdc;
-  outline-offset: 4px;
+  outline: 2px solid #b9f2ff;
+  outline-offset: 3px;
 }
 
 /* https://embedresponsively.com/ */
