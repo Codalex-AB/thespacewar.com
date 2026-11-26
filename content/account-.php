@@ -96,9 +96,9 @@ if ( is_numeric( $accunt_row['referrer'] ) ) {
     echo '<tr><td>Bonus: 50 credits for being referred by another user.</td><td>50</td></tr>';
 }
 
-$days_registered = round((TIMESTAMP-$accunt_row['regtime'])/(3600*24));
-$total_credits += $days_registered;
-echo '<tr><td>1 credit for each day you have been registered.</td><td>'.$days_registered.'</td></tr>';
+$registration_credits = min(100, round((TIMESTAMP-$accunt_row['regtime'])/(3600*24)));
+$total_credits += $registration_credits;
+echo '<tr><td>1 credit for each day you have been registered (maximum 100).</td><td>'.$registration_credits.'</td></tr>';
 
 
 
