@@ -50,7 +50,7 @@ require(ROOT.'view/head.php');
 <p>Logged in as <a href="/users/<?=$accunt_row['username']?>"><strong><?=$accunt_row['username']?></strong></a><br>
 Representing: <img src="https://staticjw.com/redistats/images/flags/<?=$accunt_row['country']?>.gif"> <?=countryArray()[strtoupper($accunt_row['country'])]?><br>
 
-<p>Rating Score this month: <strong style="font-size:24px;"><?=$rating?></strong></p>
+<p>Rating Score: <strong style="font-size:22px;"><?=$rating?></strong><br>(scoring based on matches won against players the last 90 days)</p>
 
 
 <h2>Play Online</h2>
@@ -72,10 +72,99 @@ Read this first: alpha testing for desktop and tablets with focus on the browser
 <p><a href="/account/deck" class='big-button'>Create or select your deck</a></p>
 
 
+<h2>Winning over our AI bot</h2>
+
+<?php if ($accunt_row['bot_win_fastest_time'] > 0) {
+    echo '<p>Your fastest win is '.$accunt_row['bot_win_fastest_length'].' seconds on the '.date('Y-m-d', $accunt_row['bot_win_fastest_time']).'.</p>';
+} else {
+    echo '<p>You did not win over the bot yet.</p>';
+} ?>
+
+
+<h2>30 Latest Games Played</h2>
+
+<?php
+$scoring_ignored_reasons = scoringIgnoredReasons();
+
+$result = $pdo->run("SELECT * FROM games_logging WHERE `user_won` = ".$accunt_row['id']." OR `user_lost` = ".$accunt_row['id']." AND user_lost > 0 ORDER BY `timestamp` DESC, id DESC LIMIT 30;")->fetchAll();
+foreach($result as $row) {
+    $a['id'] = $row['id'];
+    $a['date'] = date('Y-m-d', $row['timestamp']);
+    $a['delete'] = '';
+    if ($row['length'] > 0) {
+        $a['length'] = gmdate("i:s", $row['length']);
+    } else {
+        $a['length'] = 'Offline';
+    }
+    if ($row['user_won'] == $accunt_row['id']) {
+        if ($row['ignore_scoring'] > 0) {
+            $a['status'] = '<span title="'.$scoring_ignored_reasons[$row['ignore_scoring']]['desc'].'">(won)</span>';
+        } else {
+            $a['status'] = '<span style="color:green">won</span>';
+            if ( date( 'Y-m', $row['timestamp'] ) == date( 'Y-m' ) ) {
+                $a['delete'] = ' (<a onclick="return confirm(\'Are you sure you want to remove your win against USERNAME on the '.$a['date'].'?\')" href="/account/?delete_game='.$a['id'].'">delete</a>)';
+            }
+        }
+        $a['versus'] = $row['user_lost'];
+        $users[] = $row['user_lost'];
+    } else {
+        if ($row['ignore_scoring'] > 0) {
+            $a['status'] = '<span title="'.$scoring_ignored_reasons[$row['ignore_scoring']]['desc'].'">(lost)</span>';
+        } else {
+            $a['status'] = '<span style="color:red">lost</span>';
+        }
+        $a['versus'] = $row['user_won'];
+        $users[] = $row['user_won'];
+    }
+    $array[] = $a;
+}
+
+if (isset($array)) {
+    echo '<table>';
+    echo '<tr><th>Date</th><th>Status</th><th>Versus</th><th>Length</th></tr>';
+
+    $result = $pdo->run("SELECT * FROM users WHERE `id` IN (".implode(",", array_unique($users)).");")->fetchAll();
+    foreach($result as $row) {
+        $user[$row['id']] = $row;
+    }
+
+    foreach($array as $a) {
+        if ( $a['delete'] != '' ) {
+            $a['delete'] = str_replace( 'USERNAME', $user[$a['versus']]['username'], $a['delete'] );
+        }
+        echo '<tr><td>'.$a['date'].'</td><td>'.$a['status'].'</td><td><a href="/users/'.$user[$a['versus']]['username'].'">'.$user[$a['versus']]['username'].'</a> <img src="https://staticjw.com/redistats/images/flags/'.$user[$a['versus']]['country'].'.gif"> '.$user[$a['versus']]['credits_earned'].' '.$a['delete'].'</td><td>'.$a['length'].'</td></tr>';
+    }
+    echo '</table>';
+} else {
+    echo '<p>None yet :(</p>';
+}
+?>
+
+
+
+<h2>Log offline play</h2>
+
+<p>Did you win? Then have the looser to login and log the match here for it to be recorded.</p>
+
+<form action="/log-game" method="post" class="form-panel form-inline">
+    <div class="form-field">
+        <label for="offline-winner">Winner’s username</label>
+        <input id="offline-winner" type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" value="<?=$a['username'] ?? ''?>" title="Numbers or letters only. Minimum 3 characters.">
+    </div>
+    <div class="form-field">
+        <label for="offline-date">Date played</label>
+        <input id="offline-date" type="date" name="date" required value="<?=date('Y-m-d')?>">
+    </div>
+    <input type="submit" name="log_game" value="Save">
+</form>
+
+<p>It is of course also perfectly fine to play casually without logging the matches. Please agree before starting to play if the match should be logged or not.</p>
+
 <h2>Your Referrers</h2>
 
 <p>Your referral link: <code>https://thespacewar.com/?referrer=<?=$accunt_row['id']?></code></p>
 <p>People registering using your referral link will receive 50 extra credits, and you will earn 10 + 10% of all your referrers. You can also earn real money, see the page <a href="/affiliate">Affiliate</a>.</p>
+
 
 <h3>20 Latest Referrers:</h3>
 
@@ -180,94 +269,6 @@ $pdo->run("UPDATE users SET credits_earned = ? WHERE id = ?", [$total_credits, $
 </table>
 
 <p>Use your credits to buy cards with Silver and Gold frames <a href='/account/your-cards'>on this page</a>.</p>
-
-<h2>Winning over our AI bot</h2>
-
-<?php if ($accunt_row['bot_win_fastest_time'] > 0) {
-    echo '<p>Your fastest win is '.$accunt_row['bot_win_fastest_length'].' seconds on the '.date('Y-m-d', $accunt_row['bot_win_fastest_time']).'.</p>';
-} else {
-    echo '<p>You did not win over the bot yet.</p>';
-} ?>
-
-
-<h2>30 Latest Games Played</h2>
-
-<?php
-$scoring_ignored_reasons = scoringIgnoredReasons();
-
-$result = $pdo->run("SELECT * FROM games_logging WHERE `user_won` = ".$accunt_row['id']." OR `user_lost` = ".$accunt_row['id']." AND user_lost > 0 ORDER BY `timestamp` DESC, id DESC LIMIT 30;")->fetchAll();
-foreach($result as $row) {
-    $a['id'] = $row['id'];
-    $a['date'] = date('Y-m-d', $row['timestamp']);
-    $a['delete'] = '';
-    if ($row['length'] > 0) {
-        $a['length'] = gmdate("i:s", $row['length']);
-    } else {
-        $a['length'] = 'Offline';
-    }
-    if ($row['user_won'] == $accunt_row['id']) {
-        if ($row['ignore_scoring'] > 0) {
-            $a['status'] = '<span title="'.$scoring_ignored_reasons[$row['ignore_scoring']]['desc'].'">(won)</span>';
-        } else {
-            $a['status'] = '<span style="color:green">won</span>';
-            if ( date( 'Y-m', $row['timestamp'] ) == date( 'Y-m' ) ) {
-                $a['delete'] = ' (<a onclick="return confirm(\'Are you sure you want to remove your win against USERNAME on the '.$a['date'].'?\')" href="/account/?delete_game='.$a['id'].'">delete</a>)';
-            }
-        }
-        $a['versus'] = $row['user_lost'];
-        $users[] = $row['user_lost'];
-    } else {
-        if ($row['ignore_scoring'] > 0) {
-            $a['status'] = '<span title="'.$scoring_ignored_reasons[$row['ignore_scoring']]['desc'].'">(lost)</span>';
-        } else {
-            $a['status'] = '<span style="color:red">lost</span>';
-        }
-        $a['versus'] = $row['user_won'];
-        $users[] = $row['user_won'];
-    }
-    $array[] = $a;
-}
-
-if (isset($array)) {
-    echo '<table>';
-    echo '<tr><th>Date</th><th>Status</th><th>Versus</th><th>Length</th></tr>';
-
-    $result = $pdo->run("SELECT * FROM users WHERE `id` IN (".implode(",", array_unique($users)).");")->fetchAll();
-    foreach($result as $row) {
-        $user[$row['id']] = $row;
-    }
-
-    foreach($array as $a) {
-        if ( $a['delete'] != '' ) {
-            $a['delete'] = str_replace( 'USERNAME', $user[$a['versus']]['username'], $a['delete'] );
-        }
-        echo '<tr><td>'.$a['date'].'</td><td>'.$a['status'].'</td><td><a href="/users/'.$user[$a['versus']]['username'].'">'.$user[$a['versus']]['username'].'</a> <img src="https://staticjw.com/redistats/images/flags/'.$user[$a['versus']]['country'].'.gif"> '.$user[$a['versus']]['credits_earned'].' '.$a['delete'].'</td><td>'.$a['length'].'</td></tr>';
-    }
-    echo '</table>';
-} else {
-    echo '<p>None yet :(</p>';
-}
-?>
-
-
-
-<h2>Log offline play</h2>
-
-<p>Did you win? Then have the looser to login and log the match here for it to be recorded.</p>
-
-<form action="/log-game" method="post" class="form-panel form-inline">
-    <div class="form-field">
-        <label for="offline-winner">Winner’s username</label>
-        <input id="offline-winner" type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" value="<?=$a['username'] ?? ''?>" title="Numbers or letters only. Minimum 3 characters.">
-    </div>
-    <div class="form-field">
-        <label for="offline-date">Date played</label>
-        <input id="offline-date" type="date" name="date" required value="<?=date('Y-m-d')?>">
-    </div>
-    <input type="submit" name="log_game" value="Save">
-</form>
-
-<p>It is of course also perfectly fine to play casually without logging the matches. Please agree before starting to play if the match should be logged or not.</p>
 
 
 <h2>Support The Space War</h2>
