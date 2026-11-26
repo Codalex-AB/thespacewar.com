@@ -69,11 +69,7 @@ if (isset($_POST['hash'])) {
         }
 
         $pdo->run("INSERT INTO games_logging (`user_won`, `user_lost`, `timestamp`, `length`, `ignore_scoring`) VALUES (?, ?, ?, ?, ?);", [$_POST['user_won'], $_POST['user_lost'], TIMESTAMP, $_POST['length'], $ignore_scoring]);
-
-        if ($ignore_scoring === 0) {
-            $pdo->run("UPDATE users SET monthly_win_count = monthly_win_count+1, quarterly_win_count = quarterly_win_count+1 WHERE id = ?;", [$_POST['user_won']]);
-            $pdo->run("UPDATE users SET monthly_loss_count = monthly_loss_count+1, quarterly_loss_count = quarterly_loss_count+1 WHERE id = ?;", [$_POST['user_lost']]);
-        }
+        invalidateRecentRatingCache();
     }
 
     die('SUCCESS: All has been correctly logged');
@@ -114,18 +110,7 @@ if (isset($_POST['log_game'])) {
             }
 
             $pdo->run("INSERT INTO games_logging (`user_won`, `user_lost`, `timestamp`, `ignore_scoring`) VALUES (?, ?, ?, ?);", [$user_won, $user_lost, $timestamp, $ignore_scoring]);
-
-            if ($ignore_scoring === 0) {
-                $extra_sql_winner = '';
-                $extra_sql_looser = '';
-                if (date('m', $timestamp) == date('m')) {
-                    $extra_sql_winner = ' monthly_win_count = monthly_win_count+1, ';
-                    $extra_sql_looser = ' monthly_loss_count = monthly_loss_count+1, ';
-                }
-
-                $pdo->run("UPDATE users SET ".$extra_sql_winner." quarterly_win_count = quarterly_win_count+1 WHERE id = ?;", [$row['id']]);
-                $pdo->run("UPDATE users SET ".$extra_sql_looser." quarterly_loss_count = quarterly_loss_count+1 WHERE id = ?;", [$logged_in['id']]);
-            }
+            invalidateRecentRatingCache();
             echo '<div class="good">Game has been logged, thank you. <a href="/account/">Go back</a>.</div>';
         }
     }

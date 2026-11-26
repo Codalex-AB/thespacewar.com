@@ -18,8 +18,7 @@ if (!isset($row['id'])) {
 $title_tag = 'User '.$row['username'].' | TheSpaceWar.com';
 include(ROOT.'view/head.php');
 
-$monhtly = calculateRating($row['monthly_win_count'], $row['monthly_loss_count']);
-$quarterly = calculateRating($row['quarterly_win_count'], $row['quarterly_loss_count']);
+$stats = recentRatingStats(TIMESTAMP, [$row['id']])[$row['id']];
 
 ?>
 
@@ -31,9 +30,8 @@ $quarterly = calculateRating($row['quarterly_win_count'], $row['quarterly_loss_c
 </p>
 
 <table>
-    <tr><th>Period</th><th>Wins</th><th>Losses</th><th>Win Rate</th><th>Rating</th></tr>
-    <tr><td>This Month</td><td><?=$row['monthly_win_count']?></td><td><?=$row['monthly_loss_count']?></td><td><?=$monhtly['win_rate']?>%</td><td><strong><?=$monhtly['rating']?></strong></td></tr>
-    <tr><td>This Quarter</td><td><?=$row['quarterly_win_count']?></td><td><?=$row['quarterly_loss_count']?></td><td><?=$quarterly['win_rate']?>%</td><td><?=$quarterly['rating']?></td></tr>
+    <tr><th>Period</th><th>Wins</th><th>Losses</th><th>Win Rate</th><th>Rating Score</th></tr>
+    <tr><td>Last 90 days</td><td><?=$stats['wins']?></td><td><?=$stats['losses']?></td><td><?=$stats['win_rate']?>%</td><td><strong><?=$stats['rating']?></strong></td></tr>
 </table>
 
 <p>Registration time: <?=date('Y-m-d', $row['regtime'])?><br>

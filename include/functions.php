@@ -300,7 +300,8 @@ function displayCard(string $slug) : string
     return $return;
 
 }
-/* 
+
+/*
 Explanation of Score:
 It is the same as Win Rate, but with an exception if less than a certain amount of wins has been achieved the score is decreased.
 This is for two reasons: a) with few plays the win rate is not certain. b) we want to encourage people to play many times.
@@ -308,44 +309,138 @@ Elo and Glick rating system does not encourage play.
 Written by Jim Westergren
 https://docs.google.com/spreadsheets/d/1sm-vk09IHmVi3d9wlMdgqqwAyhG2AJm9umPYMqzFCTs/edit#gid=0
 */
-function calculateRating(int $win_count, int $loss_count) : array
+function calculateRatingScore(int $wins, int $losses) : array
 {
     $amount_of_wins_before_using_win_rate = 20;
     $score_multiplier = 100;
 
-    $ret['games_played'] = $win_count+$loss_count;
-    if ($win_count == 0) {
-        $ret['win_rate'] = 0;
-        $ret['rating'] = 0;
-    } else {
-        $ret['win_rate'] = (int) round(($win_count/$ret['games_played'])*100);
-        $ret['rating'] = (int) round($ret['win_rate']*(min($win_count,$amount_of_wins_before_using_win_rate)/$amount_of_wins_before_using_win_rate)*$score_multiplier);
-    }
-    return $ret;
+    $games = $wins + $losses;
+    $win_rate = $games > 0 ? (int) round(($wins / $games) * 100) : 0;
+    $win_factor = min($wins, $amount_of_wins_before_using_win_rate) / $amount_of_wins_before_using_win_rate;
+
+    return [
+        'win_rate' => $win_rate,
+        'rating' => (int) round($win_rate * $win_factor * $score_multiplier),
+    ];
 }
 
+function recentRatingStats(int $as_of, array $user_ids = []) : array
+{
+    // Only live requests share the cache. Historical lookups use their own cutoff.
+    $stats = defined('TIMESTAMP') && $as_of === TIMESTAMP ? cachedRecentRatingStats() : null;
+    if ($stats === null) return queryRecentRatingStats($as_of, $user_ids);
+    if (!$user_ids) return $stats;
 
-/* Not used anymore
-function calculateBonus(int $user_id, int $rating, int $bot_win_fastest_length, string $period = 'monthly') : int
+    $empty_stats = ['wins' => 0, 'losses' => 0, 'last_match' => null] + calculateRatingScore(0, 0);
+    $defaults = array_fill_keys($user_ids, $empty_stats);
+    return array_replace($defaults, array_intersect_key($stats, $defaults));
+}
+
+function queryRecentRatingStats(int $as_of, array $user_ids = []) : array
 {
     $pdo = PDOWrap::getInstance();
-    $bonus = 0;
-    $result = $pdo->run("SELECT * FROM users WHERE referrer = ?;", [$user_id])->fetchAll();
-    foreach($result as $row) {
-        // 10% of the rating of all the referrers
-        $bonus += (int) round(calculateRating($row[$period.'_win_count'], $row[$period.'_loss_count'])['rating']/10);
+    $empty_stats = ['wins' => 0, 'losses' => 0, 'last_match' => null];
+    $stats = array_fill_keys($user_ids, $empty_stats);
+    $params = [$as_of - 90 * 24 * 60 * 60, $as_of];
+
+    $sql = "SELECT user_won, user_lost, COUNT(*) AS games, MAX(`timestamp`) AS last_match
+        FROM games_logging
+        WHERE ignore_scoring = 0 AND `timestamp` > 0 AND `timestamp` BETWEEN ? AND ?
+          AND user_won > 0 AND user_lost > 0 AND user_won <> user_lost
+          AND user_won <> 3 AND user_lost <> 3";
+    if ($user_ids) {
+        $placeholders = implode(', ', array_fill(0, count($user_ids), '?'));
+        $sql .= " AND (user_won IN ($placeholders) OR user_lost IN ($placeholders))";
+        $params = array_merge($params, $user_ids, $user_ids);
     }
-    // Bonus cannot be more than 25% of the rating
-    $bonus = (int) round(min($bonus, $rating/4));
 
-    if ($bot_win_fastest_length > 0) {
-        $bonus += 50;
+    // Include both sides of each ranked match, including offline games.
+    $matches = $pdo->run($sql.' GROUP BY user_won, user_lost', $params);
+    while ($match = $matches->fetch()) {
+        foreach (['wins' => 'user_won', 'losses' => 'user_lost'] as $field => $participant) {
+            $id = $match[$participant];
+            if ($user_ids && !isset($stats[$id])) continue;
+
+            $stats[$id] ??= $empty_stats;
+            $stats[$id][$field] += (int) $match['games'];
+            $stats[$id]['last_match'] = max($stats[$id]['last_match'] ?? 0, (int) $match['last_match']);
+        }
     }
 
-    return (int) $bonus;
-
+    foreach ($stats as $id => $row) {
+        $stats[$id] += calculateRatingScore($row['wins'], $row['losses']);
+    }
+    return $stats;
 }
-*/
+
+function recentRatingCachePath() : string
+{
+    return ROOT.'../cache/recent-rating-stats.json';
+}
+
+function readRecentRatingCache(string $cache_file) : ?array
+{
+    $json = @file_get_contents($cache_file);
+    if ($json === false) return null;
+
+    $snapshot = json_decode($json, true);
+    if (!is_int($snapshot['generated_at'] ?? null) || !is_array($snapshot['stats'] ?? null)) return null;
+    if ($snapshot['generated_at'] <= time() - 3600) return null;
+
+    return $snapshot['stats'];
+}
+
+function lockRecentRatingCache(string $cache_file)
+{
+    // A separate lock file keeps the same lock across cache replacements and deletions.
+    $lock = @fopen($cache_file.'.lock', 'c');
+    if ($lock === false) return false;
+    if (flock($lock, LOCK_EX)) return $lock;
+
+    fclose($lock);
+    return false;
+}
+
+function cachedRecentRatingStats() : ?array
+{
+    $cache_file = recentRatingCachePath();
+    $stats = readRecentRatingCache($cache_file);
+    if ($stats !== null) return $stats;
+
+    $lock = lockRecentRatingCache($cache_file);
+    if ($lock === false) return null;
+
+    try {
+        $stats = readRecentRatingCache($cache_file);
+        if ($stats !== null) return $stats;
+
+        $as_of = time();
+        $stats = queryRecentRatingStats($as_of);
+        $json = json_encode(['generated_at' => $as_of, 'stats' => $stats]);
+        $temp_file = $cache_file.'.tmp';
+        if ($json !== false && @file_put_contents($temp_file, $json) === strlen($json) && @rename($temp_file, $cache_file)) {
+            return $stats;
+        }
+        @unlink($temp_file);
+        return $stats;
+    } finally {
+        fclose($lock);
+    }
+}
+
+function invalidateRecentRatingCache() : void
+{
+    $cache_file = recentRatingCachePath();
+    $lock = lockRecentRatingCache($cache_file);
+
+    try {
+        if (!@unlink($cache_file) && is_file($cache_file)) {
+            error_log('Could not invalidate the recent rating cache');
+        }
+    } finally {
+        if ($lock !== false) fclose($lock);
+    }
+}
 
 function set_cookie(string $name, string $value, int $expires) : void
 {
@@ -380,36 +475,18 @@ function getTournamentArrayByUser( string $user ) : array
 
 function leaderboardStandings(int $as_of) : array
 {
-    $pdo = PDOWrap::getInstance();
-    $recent_start = $as_of - 90 * 24 * 60 * 60;
-    // Count both sides of each ranked match, including manually reported physical games.
-    $matches = "FROM games_logging
-        WHERE ignore_scoring = 0 AND `timestamp` > 0 AND `timestamp` BETWEEN ? AND ?
-          AND user_won > 0 AND user_lost > 0 AND user_won <> user_lost
-          AND user_won <> 3 AND user_lost <> 3";
-    $result = $pdo->run("
-        SELECT users.username, users.country,
-            SUM(totals.wins) AS wins, SUM(totals.losses) AS losses,
-            MAX(totals.last_match) AS last_match
-        FROM (
-            SELECT user_won AS user_id, COUNT(*) AS wins, 0 AS losses,
-                MAX(`timestamp`) AS last_match
-            $matches
-            GROUP BY user_won
-            UNION ALL
-            SELECT user_lost AS user_id, 0 AS wins, COUNT(*) AS losses,
-                MAX(`timestamp`) AS last_match
-            $matches
-            GROUP BY user_lost
-        ) AS totals
-        JOIN users ON users.id = totals.user_id
-        GROUP BY users.id, users.username, users.country
-    ", [$recent_start, $as_of, $recent_start, $as_of])->fetchAll();
-
     $standings = ['recent' => [], 'last_match' => null];
-    foreach ($result as $row) {
-        $standings['last_match'] = max($standings['last_match'] ?? 0, (int) $row['last_match']);
-        $standings['recent'][] = $row + calculateRating((int) $row['wins'], (int) $row['losses']);
+    $stats = recentRatingStats($as_of);
+    if (!$stats) return $standings;
+
+    $pdo = PDOWrap::getInstance();
+    $user_ids = array_keys($stats);
+    $placeholders = implode(', ', array_fill(0, count($user_ids), '?'));
+    $users = $pdo->run("SELECT id, username, country FROM users WHERE id IN ($placeholders)", $user_ids);
+    while ($user = $users->fetch()) {
+        $row = $stats[$user['id']];
+        $standings['last_match'] = max($standings['last_match'] ?? 0, $row['last_match']);
+        $standings['recent'][] = ['username' => $user['username'], 'country' => $user['country']] + $row;
     }
 
     usort($standings['recent'], function (array $a, array $b) : int {

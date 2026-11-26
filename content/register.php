@@ -185,25 +185,8 @@ ip VARCHAR(255) NOT NULL DEFAULT '',
 ip_latest VARCHAR(255) NOT NULL DEFAULT '',
 email VARCHAR(255) NOT NULL DEFAULT '',
 password VARCHAR(255) NOT NULL DEFAULT '',
-newsletter SMALLINT(5) NOT NULL DEFAULT 0,
-monthly_win_count INT(10) UNSIGNED NOT NULL DEFAULT 0,
-monthly_loss_count INT(10) UNSIGNED NOT NULL DEFAULT 0,
-quarterly_win_count INT(10) UNSIGNED NOT NULL DEFAULT 0,
-quarterly_loss_count INT(10) UNSIGNED NOT NULL DEFAULT 0
+newsletter SMALLINT(5) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
 
 */
-
-
-
-
-
-//$pdo->run("ALTER TABLE users ADD monthly_loss_count INT(10) UNSIGNED NOT NULL DEFAULT 0 AFTER monthly_win_count;");
-//$pdo->run("ALTER TABLE users ADD quarterly_win_count INT(10) UNSIGNED NOT NULL DEFAULT 0 AFTER monthly_loss_count;");
-//$pdo->run("ALTER TABLE users ADD quarterly_loss_count INT(10) UNSIGNED NOT NULL DEFAULT 0 AFTER quarterly_win_count;");
-
-
-
-
-

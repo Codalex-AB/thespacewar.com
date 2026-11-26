@@ -9,7 +9,13 @@ $pdo = PDOWrap::getInstance();
 $accunt_row = $pdo->run("SELECT * FROM users WHERE id = ? LIMIT 1", [$logged_in['id']])->fetch();
 $ip = IpToNumberWithCountry($_SERVER['HTTP_CF_CONNECTING_IP']);
 $pdo->run("UPDATE users SET ip_latest = ?, lastlogintime = ? WHERE id = ?", [$ip, TIMESTAMP, $accunt_row['id']]);
-$rating = calculateRating($accunt_row['monthly_win_count'], $accunt_row['monthly_loss_count'])['rating'];
+
+if (isset($_GET['delete_game'])) {
+    $game_deleted = $pdo->run("DELETE FROM games_logging WHERE id = ? AND user_won = ?", [(int) $_GET['delete_game'], $accunt_row['id']])->rowCount() > 0;
+    if ($game_deleted) invalidateRecentRatingCache();
+}
+
+$rating = recentRatingStats(TIMESTAMP, [$accunt_row['id']])[$accunt_row['id']]['rating'];
 
 // Rating has been updated, we update the cookie
 if ($logged_in['rating'] != $rating) {
@@ -27,15 +33,8 @@ require(ROOT.'view/head.php');
 } ?>
 
 
-<?php if ( isset( $_GET['delete_game'] ) ) {
-
-    $_GET['delete_game'] = (int) $_GET['delete_game'];
-
-    $games_logging_row = $pdo->run("SELECT * FROM games_logging WHERE id = ".$_GET['delete_game']." AND `user_won` = ".$logged_in['id']." LIMIT 1;")->fetch();
-    if ( isset( $games_logging_row['id'] ) ) {
-        $pdo->run("DELETE FROM games_logging WHERE id = ".$_GET['delete_game'].";");
-        $pdo->run("UPDATE users SET monthly_win_count = monthly_win_count-1, quarterly_win_count = quarterly_win_count-1 WHERE id = ?;", [$logged_in['id']]);
-        $pdo->run("UPDATE users SET monthly_loss_count = monthly_loss_count-1, quarterly_loss_count = quarterly_loss_count-1 WHERE id = ?;", [$games_logging_row['user_lost']]);
+<?php if (isset($game_deleted)) {
+    if ($game_deleted) {
         echo '<div class="good">Your win has been removed.</div>';
     } else {
         echo '<div class="error">Your win has not been removed.</div>';

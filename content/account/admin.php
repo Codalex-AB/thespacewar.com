@@ -38,16 +38,6 @@ description VARCHAR(255) NOT NULL DEFAULT ''
 
 
 /*
-// MONTHLY
-$pdo->run("UPDATE users SET monthly_win_count = 0;");
-$pdo->run("UPDATE users SET monthly_loss_count = 0;");
-
-// QUARTERLY
-$pdo->run("UPDATE users SET quarterly_win_count = 0;");
-$pdo->run("UPDATE users SET quarterly_loss_count = 0;");
-
-
-
 $pdo->run("CREATE TABLE decks (
 id INT(10) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 user_id INT(10) UNSIGNED NOT NULL DEFAULT 0,
@@ -65,24 +55,8 @@ cards VARCHAR(5000) NOT NULL DEFAULT ''
 
 
 //$pdo->run("UPDATE users SET referrer = '' WHERE username = 'Alvin';");
-/*
 
-
-
-
-// Script to rebuild quarterly leaderboard
-$result = $pdo->run("SELECT * FROM games_logging WHERE `timestamp` > 1593586800;")->fetchAll();
-foreach($result as $row) {
-
-    $pdo->run("UPDATE users SET quarterly_win_count = quarterly_win_count+1 WHERE id = ?;", [$row['user_won']]);
-    $pdo->run("UPDATE users SET quarterly_loss_count = quarterly_loss_count+1 WHERE id = ?;", [$row['user_lost']]);
-}
-
-$pdo->run("UPDATE users SET monthly_win_count = 3 WHERE id = 2;");
-$pdo->run("UPDATE users SET monthly_loss_count = 3 WHERE id = 1;");
-
-
-$pdo->run("ALTER TABLE users ADD bot_win_fastest_time INT(10) UNSIGNED NOT NULL DEFAULT 0 AFTER quarterly_loss_count;");
+$pdo->run("ALTER TABLE users ADD bot_win_fastest_time INT(10) UNSIGNED NOT NULL DEFAULT 0;");
 $pdo->run("ALTER TABLE users ADD bot_win_fastest_length INT(10) UNSIGNED NOT NULL DEFAULT 0 AFTER bot_win_fastest_time;");
 */
 
@@ -137,12 +111,12 @@ if (isset($array)) {
 <h2>50 Latest Logged in Players</h2>
 
 <table cellpadding="7">
-    <tr><th>Login</th><th>User</th><th>Referrer</th><th>Quarterly Score</th><th>Newsletter</th><th>Email Status</th></tr>
+    <tr><th>Login</th><th>User</th><th>Referrer</th><th>Rating Score (90 days)</th><th>Newsletter</th><th>Email Status</th></tr>
 <?php
 $result = $pdo->run("SELECT * FROM users ORDER BY lastlogintime DESC LIMIT 50;")->fetchAll();
-$html = '';
+$rating_stats = $result ? recentRatingStats(TIMESTAMP, array_column($result, 'id')) : [];
 foreach($result as $row) {
-    echo '<tr><td>'.date('Y-m-d', $row['lastlogintime']).'</td><td class="nobr">'.$row['id'].', '.$row['username'].' <img src="https://staticjw.com/redistats/images/flags/'.$row['country'].'.gif"></td><td>'.$row['referrer'].'</td><td>'.calculateRating($row['quarterly_win_count'], $row['quarterly_loss_count'])['rating'].'</td><td>'.$row['newsletter'].'</td><td>'.$row['email_status'].'</td></tr>';
+    echo '<tr><td>'.date('Y-m-d', $row['lastlogintime']).'</td><td class="nobr">'.$row['id'].', '.$row['username'].' <img src="https://staticjw.com/redistats/images/flags/'.$row['country'].'.gif"></td><td>'.$row['referrer'].'</td><td>'.$rating_stats[$row['id']]['rating'].'</td><td>'.$row['newsletter'].'</td><td>'.$row['email_status'].'</td></tr>';
 }
 ?>
 </table>

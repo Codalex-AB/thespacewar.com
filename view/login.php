@@ -19,7 +19,7 @@ if (isset($_POST['login'])) {
     } elseif (!password_verify($_POST['password'], $row['password'])) {
         //echo 'Wrong password';
     } else {
-        $rating = calculateRating($row['monthly_win_count'], $row['monthly_loss_count'])['rating'];
+        $rating = recentRatingStats(TIMESTAMP, [$row['id']])[$row['id']]['rating'];
         $ip = IpToNumberWithCountry($_SERVER['HTTP_CF_CONNECTING_IP']);
         $pdo->run("UPDATE users SET ip_latest = ?, lastlogintime = ? WHERE id = ?", [$ip, TIMESTAMP, $row['id']]);
         setLoginCookie($row, $rating);
