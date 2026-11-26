@@ -3,9 +3,7 @@ $title_tag = 'The Space War Card Game';
 require(ROOT.'view/head.php');
 ?>
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin:0 auto 26px;text-align:center;">
-    <a href="https://play.thespacewar.com/" class="big-button" target="_blank" rel="noopener">Play online</a>
-</div>
+<a href="https://play.thespacewar.com/" class="big-button home-play" target="_blank" rel="noopener">Play online</a>
 
 <div class="showcase-cards">
     <?=cardImage('fast-missile')?>
@@ -16,7 +14,7 @@ require(ROOT.'view/head.php');
 </div>
 
 <?php if ($logged_in == []) { ?>
-    <form method="post" action="/register" class="form-inline">
+    <form method="post" action="/register" class="form-inline home-register">
         <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder="Username" aria-label="Username" title="Numbers or letters only. Minimum 3 characters.">
         <input type="submit" name="check" value="Register">
     </form>
