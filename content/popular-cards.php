@@ -77,22 +77,32 @@ usort($commanders_count, function ($a, $b) {
 $comments['drone'] = '10 copies allowed; other cards allow 3 copies, or 4 with Keve Bakins';
 
 
-echo '<style>img {display:none;height:350px;} .img-hover:hover img, .img-hover2:hover img {display:block;position:absolute;margin-left:300px;margin-top:-120px;} .img-hover2:hover img {margin-left:-100px;}</style>';
+?>
+<style>
+    .popular-card-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;}
+    .popular-card {display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;}
+    .popular-card img {width:57px;height:auto;flex:none;}
+</style>
+<?php
 
-echo '<h2>Commanders</h2>';
+echo '<h2>Commanders</h2><div class="popular-card-list">';
 foreach ( $commanders_count as $value ) {
-    echo '<div class="img-hover">'.$value['count'].': <a href="/commanders/'.$value['slug'].'">'.$value['name'].'</a>';
+    echo '<div class="popular-card"><img src="https://images.thespacewar.com/commander-'.$value['id'].'.png" alt="" width="57" height="80" loading="lazy">';
+    echo '<div>'.$value['count'].': <a href="/commanders/'.$value['slug'].'">'.$value['name'].'</a>';
     if ( isset( $comments[$value['slug']] ) ) {
         echo ' ('.$comments[$value['slug']].')';
     }
-    echo '<img src="https://images.thespacewar.com/commander-'.$value['id'].'.png"></div>';
+    echo '</div></div>';
 }
+echo '</div>';
 
-echo '<h2>Cards</h2>';
+echo '<h2>Cards</h2><div class="popular-card-list">';
 foreach ( $cards_count as $card_id => $value ) {
-    echo '<div class="img-hover2">'.$value['count'].' cards in '.$value['decks_count'].' decks: <a href="/cards/'.$value['slug'].'">'.$value['name'].'</a>';
+    echo '<div class="popular-card"><img src="https://images.thespacewar.com/card-'.$value['id'].'.jpg" alt="" width="57" height="80" loading="lazy">';
+    echo '<div>'.$value['count'].' cards in '.$value['decks_count'].' decks: <a href="/cards/'.$value['slug'].'">'.$value['name'].'</a>';
     if ( isset( $comments[$value['slug']] ) ) {
         echo ' ('.$comments[$value['slug']].')';
     }
-    echo '<img src="https://images.thespacewar.com/card-'.$value['id'].'.jpg"></div>';
+    echo '</div></div>';
 }
+echo '</div>';
