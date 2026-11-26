@@ -64,8 +64,6 @@ Read this first: alpha testing for desktop and tablets with focus on the browser
 
 <p>Make sure to join our <a href="https://discord.gg/tv3DXqj" target="_blank">Discord</a> if you have questions, reporting bugs and so forth. Email also works: <a href="mailto:info@thespacewar.com" target="_blank">info@thespacewar.com</a></p>
 
-<!--<p>The winner of the quarterly contest will be awarded $100. See the <a href="https://thespacewar.com/leaderboard">Leaderboard</a>.</p>-->
-
 <!--<p>Please <a href="https://forms.gle/NqFNyWurCAP9GaZCA" target="_blank">take our survey</a>, you are the best :)</p>-->
 
 
@@ -155,40 +153,6 @@ echo round( ( $getLatestReferralsTable['credits_earned_of_referrers']/10 ) );
 $total_credits += round( ( $getLatestReferralsTable['credits_earned_of_referrers']/10 ) );
 echo '</td></tr>';
 
-
-$monthly_medals_score = 0;
-$quarterly_medals_score = 0;
-$winners_array = winnersArrayByUser($accunt_row['username']);
-foreach ($winners_array as $key => $value) {
-    if (strpos($value['period'], 'Quarter')) {
-        if ($value['position'] == '🏆') {
-            $quarterly_medals_score += 600;
-        } elseif ($value['position'] == '🥈') {
-            $quarterly_medals_score += 300;
-        } elseif ($value['position'] == '🥉') {
-            $quarterly_medals_score += 150;
-        }
-    } else {
-        if ($value['position'] == '🏆') {
-            $monthly_medals_score += 100;
-        } elseif ($value['position'] == '🥈') {
-            $monthly_medals_score += 50;
-        } elseif ($value['position'] == '🥉') {
-            $monthly_medals_score += 25;
-        }
-    } 
-}
-
-echo '<tr><td>100/50/25 credits for each monthly Gold/Silver/Bronze medal.</td><td>';
-echo $monthly_medals_score;
-$total_credits += $monthly_medals_score;
-echo '</td></tr>';
-
-
-echo '<tr><td>600/300/150 credits for each quarterly Gold/Silver/Bronze medal.</td><td>';
-echo $quarterly_medals_score;
-$total_credits += $quarterly_medals_score;
-echo '</td></tr>';
 
 echo '<tr><td>Credits awarded from <a href="/tournaments">official tournaments</a>.</td><td>';
 $amount = 0;

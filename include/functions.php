@@ -367,132 +367,6 @@ function setLoginCookie(array $a, int $rating) : string
     return $cookie_value;
 }
 
-function winnersArray() : array
-{
-    return [
-        'Second Quarter 2023' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'June 2023' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'April 2023' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'First Quarter 2023' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'March 2023' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'February 2023' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'First Quarter 2022' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se'],
-        'March 2022' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se'],
-        'February 2022' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se'],
-        'January 2022' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'Fourth Quarter 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'datar345', 'second_country' => 'bo', 'third_username' => 'Kaah', 'third_country' => 'bo'],
-        'December 2021' => ['first_username' => 'datar345', 'first_country' => 'bo'],
-        'November 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Kaah', 'second_country' => 'bo'],
-        'Third Quarter 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Kaah', 'second_country' => 'bo', 'third_username' => 'Jim', 'third_country' => 'se'],
-        'September 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se', 'third_username' => 'Kaah', 'third_country' => 'bo'],
-        'August 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se', 'third_username' => 'Galactico', 'third_country' => 'bo'],
-        'July 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Kaah', 'second_country' => 'bo', 'third_username' => 'Jim', 'third_country' => 'se'],
-        'Second Quarter 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se', 'third_username' => 'Coolfor', 'third_country' => 'ru'],
-        'June 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se', 'third_username' => 'Coolfor', 'third_country' => 'ru'],
-        'May 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'April 2021' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se', 'third_username' => 'Luna', 'third_country' => 'bo'],
-        'First Quarter 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'March 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Demencia', 'second_country' => 'ar'],
-        'February 2021' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'January 2021' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'TWRWMOM', 'second_country' => 'br'],
-        'Fourth Quarter 2020' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se'],
-        'December 2020' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se'],
-        'November 2020' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'Alvin', 'second_country' => 'se'],
-        'Third Quarter 2020' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'August 2020' => ['first_username' => 'Jim', 'first_country' => 'se', 'second_username' => 'MasterCrakux', 'second_country' => 'ar'],
-        'July 2020' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Luna', 'second_country' => 'bo'],
-        'Second Quarter 2020' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'June 2020' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'May 2020' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-        'April 2020' => ['first_username' => 'Alvin', 'first_country' => 'se', 'second_username' => 'Jim', 'second_country' => 'se'],
-    ];
-}
-
-function winnersArrayByUser(string $user) : array
-{
-    $a['Alvin'][] = ['period' => 'Second Quarter 2023', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'Second Quarter 2023', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'June 2023', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'June 2023', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'April 2023', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'April 2023', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'First Quarter 2023', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'First Quarter 2023', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'March 2023', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'March 2023', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'February 2023', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'February 2023', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'First Quarter 2022', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'First Quarter 2022', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'March 2022', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'March 2022', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'February 2022', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'February 2022', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'January 2022', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'January 2022', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'Fourth Quarter 2021', 'position' => '🏆'];
-    $a['datar345'][] = ['period' => 'Fourth Quarter 2021', 'position' => '🥈'];
-    $a['Kaah'][] = ['period' => 'Fourth Quarter 2021', 'position' => '🥉'];
-    $a['datar345'][] = ['period' => 'December 2021', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'November 2021', 'position' => '🏆'];
-    $a['Kaah'][] = ['period' => 'November 2021', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'Third Quarter 2021', 'position' => '🏆'];
-    $a['Kaah'][] = ['period' => 'Third Quarter 2021', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'Third Quarter 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'September 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'September 2021', 'position' => '🥈'];
-    $a['Kaah'][] = ['period' => 'September 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'August 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'August 2021', 'position' => '🥈'];
-    $a['Galactico'][] = ['period' => 'August 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'July 2021', 'position' => '🏆'];
-    $a['Kaah'][] = ['period' => 'July 2021', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'July 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'Second Quarter 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'Second Quarter 2021', 'position' => '🥈'];
-    $a['Coolfor'][] = ['period' => 'Second Quarter 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'June 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'June 2021', 'position' => '🥈'];
-    $a['Coolfor'][] = ['period' => 'June 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'May 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'May 2021', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'April 2021', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'April 2021', 'position' => '🥈'];
-    $a['Luna'][] = ['period' => 'April 2021', 'position' => '🥉'];
-    $a['Alvin'][] = ['period' => 'First Quarter 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'First Quarter 2021', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'March 2021', 'position' => '🏆'];
-    $a['Demencia'][] = ['period' => 'March 2021', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'February 2021', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'February 2021', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'January 2021', 'position' => '🏆'];
-    $a['TWRWMOM'][] = ['period' => 'January 2021', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'Fourth Quarter 2020', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'Fourth Quarter 2020', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'December 2020', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'December 2020', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'November 2020', 'position' => '🏆'];
-    $a['Alvin'][] = ['period' => 'November 2020', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'Third Quarter 2020', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'Third Quarter 2020', 'position' => '🥈'];
-    $a['Jim'][] = ['period' => 'August 2020', 'position' => '🏆'];
-    $a['MasterCrakux'][] = ['period' => 'August 2020', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'July 2020', 'position' => '🏆'];
-    $a['Luna'][] = ['period' => 'July 2020', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'Second Quarter 2020', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'Second Quarter 2020', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'June 2020', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'June 2020', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'May 2020', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'May 2020', 'position' => '🥈'];
-    $a['Alvin'][] = ['period' => 'April 2020', 'position' => '🏆'];
-    $a['Jim'][] = ['period' => 'April 2020', 'position' => '🥈'];
-
-    if (isset($a[$user])) return $a[$user];
-
-    return [];
-}
-
 function getTournamentArrayByUser( string $user ) : array
 {
     $a['Alvin'][] = ['info' => 'Tournament #1<br>September 2021 in Bolivia', 'position' => '🏆', 'award' => 500];
@@ -504,39 +378,63 @@ function getTournamentArrayByUser( string $user ) : array
     return [];
 }
 
-function leaderboardTable(string $period = 'monthly') : string
+function leaderboardStandings(int $as_of) : array
 {
     $pdo = PDOWrap::getInstance();
-    $html = '<h3 style="text-align: center;margin-top:45px;margin-bottom:-10px;font-size:25px;">Top 30 - '.ucfirst($period).'</h3>';
-    $html .= '<div style="overflow-x:auto;"><table>';
-    $html .= '<tr><th>Username</th><th>Wins</th><th>Losses</th><th>Win Rate</th><th>Rating Score</th></tr>';
-    $result = $pdo->run("SELECT * FROM users ORDER BY ".$period."_win_count DESC LIMIT 100;")->fetchAll();
-    foreach($result as $row) {
-        $rating = calculateRating($row[$period.'_win_count'], $row[$period.'_loss_count']);
-        $total = $rating['rating'];
+    $recent_start = $as_of - 90 * 24 * 60 * 60;
+    // Count both sides of each ranked match, including manually reported physical games.
+    $matches = "FROM games_logging
+        WHERE ignore_scoring = 0 AND `timestamp` > 0 AND `timestamp` BETWEEN ? AND ?
+          AND user_won > 0 AND user_lost > 0 AND user_won <> user_lost
+          AND user_won <> 3 AND user_lost <> 3";
+    $result = $pdo->run("
+        SELECT users.username, users.country,
+            SUM(totals.wins) AS wins, SUM(totals.losses) AS losses,
+            MAX(totals.last_match) AS last_match
+        FROM (
+            SELECT user_won AS user_id, COUNT(*) AS wins, 0 AS losses,
+                MAX(`timestamp`) AS last_match
+            $matches
+            GROUP BY user_won
+            UNION ALL
+            SELECT user_lost AS user_id, 0 AS wins, COUNT(*) AS losses,
+                MAX(`timestamp`) AS last_match
+            $matches
+            GROUP BY user_lost
+        ) AS totals
+        JOIN users ON users.id = totals.user_id
+        GROUP BY users.id, users.username, users.country
+    ", [$recent_start, $as_of, $recent_start, $as_of])->fetchAll();
 
-        // Skip these
-        if ($total <= 0) continue;
-
-        // Method to avoid overwriting
-        $rand = rand(1000,9999);
-        $key = ($total*1000000)+$rand;
-        $a[$key] = '<tr>
-        <td style="white-space: nowrap"><a href="/users/'.$row['username'].'">'.$row['username'].'</a> <img src="https://staticjw.com/redistats/images/flags/'.$row['country'].'.gif"></td>
-        <td style="text-align:center;">'.$row[$period.'_win_count'].'</td>
-        <td style="text-align:center;">'.$row[$period.'_loss_count'].'</td>
-        <td style="text-align:center;">'.round($rating['win_rate']).'%</td>
-        <td style="text-align:center;"><strong>'.$total.'</strong></td>
-        </tr>';
+    $standings = ['recent' => [], 'last_match' => null];
+    foreach ($result as $row) {
+        $standings['last_match'] = max($standings['last_match'] ?? 0, (int) $row['last_match']);
+        $standings['recent'][] = $row + calculateRating((int) $row['wins'], (int) $row['losses']);
     }
 
-    if (!isset($a)) return '';
+    usort($standings['recent'], function (array $a, array $b) : int {
+        return ($b['rating'] <=> $a['rating'])
+            ?: ($b['wins'] <=> $a['wins'])
+            ?: strcmp($a['username'], $b['username']);
+    });
 
-    // Sort array by key, total score
-    krsort($a);
+    return $standings;
+}
 
-    foreach ($a as $key => $value) {
-        $html .= $value;
+function leaderboardTable(string $title, array $standings) : string
+{
+    $html = '<h2>'.htmlspecialchars($title).'</h2>';
+    $html .= '<div style="overflow-x:auto;"><table>';
+    $html .= '<tr><th>Rank</th><th>Username</th><th>Wins</th><th>Losses</th><th>Win Rate</th><th>Rating Score</th></tr>';
+    foreach (array_slice($standings, 0, 30) as $index => $row) {
+        $html .= '<tr>
+        <td>'.($index + 1).'</td>
+        <td class="nobr"><a href="/users/'.rawurlencode($row['username']).'">'.htmlspecialchars($row['username']).'</a> <img src="https://staticjw.com/redistats/images/flags/'.rawurlencode($row['country']).'.gif" alt=""></td>
+        <td style="text-align:center;">'.$row['wins'].'</td>
+        <td style="text-align:center;">'.$row['losses'].'</td>
+        <td style="text-align:center;">'.$row['win_rate'].'%</td>
+        <td style="text-align:center;"><strong>'.$row['rating'].'</strong></td>
+        </tr>';
     }
     $html .= '</table></div>';
 
