@@ -4,14 +4,7 @@ require(ROOT.'view/head.php');
 ?>
 
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin:0 auto 26px;text-align:center;">
-    <a href="https://play.thespacewar.com/" class="big-button" target="_blank" rel="noopener">Click to play</a>
-
-    <?php if ($logged_in == []) { ?>
-        <form method="post" action="/register" class="form-inline">
-            <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder="Username" aria-label="Username" title="Numbers or letters only. Minimum 3 characters.">
-            <input type="submit" name="check" value="Register">
-        </form>
-    <?php } ?>
+    <a href="https://play.thespacewar.com/" class="big-button" target="_blank" rel="noopener">Play online</a>
 </div>
 
 <div class="showcase-cards">
@@ -21,6 +14,13 @@ require(ROOT.'view/head.php');
     <?=cardImage('luck')?>
     <?=cardImage('time-warp')?>
 </div>
+
+<?php if ($logged_in == []) { ?>
+    <form method="post" action="/register" class="form-inline">
+        <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder="Username" aria-label="Username" title="Numbers or letters only. Minimum 3 characters.">
+        <input type="submit" name="check" value="Register">
+    </form>
+<?php } ?>
 
 <?php if ($logged_in == []) { ?>
     <h3 style="margin:10px auto 0 auto;text-align: center;border:2px solid #555;padding:14px;display: table;background-color:#1e1e1e85">🚀 The first 5000 users receives 200 credits free 🚀</h3>
