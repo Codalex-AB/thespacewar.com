@@ -3,6 +3,17 @@ $title_tag = 'The Space War Card Game';
 require(ROOT.'view/head.php');
 ?>
 
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 24px;margin:0 auto 26px;text-align:center;">
+    <a href="https://play.thespacewar.com/" class="big-button" target="_blank" rel="noopener">Click to play</a>
+
+    <?php if ($logged_in == []) { ?>
+        <form method="post" action="/register">
+            <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder='Username' title="Numbers or letters only. Minimum 3 characters." style="font-size:20px;margin-bottom:0;">
+            <input type="submit" name="check" style="font-size:20px;margin-bottom:0;" value="Register">
+        </form>
+    <?php } ?>
+</div>
+
 <div class="showcase-cards">
     <?=cardImage('fast-missile')?>
     <?=cardImage('trigger-happy-joe')?>
@@ -12,14 +23,6 @@ require(ROOT.'view/head.php');
 </div>
 
 <?php if ($logged_in == []) { ?>
-    <div style="max-width:400px;margin:30px auto 20px auto;text-align:center ">
-    <p>Play for FREE in your browser:</p>
-    <form method="post" action="/register">
-        <input type="text" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9]+" placeholder='Username' title="Numbers or letters only. Minimum 3 characters." style="font-size:20px;">
-        <input type="submit" name="check" style="font-size:20px;" value="Play!">
-    </form>
-    </div>
-
     <h3 style="margin:10px auto 0 auto;text-align: center;border:2px solid #555;padding:14px;display: table;background-color:#1e1e1e85">🚀 The first 5000 users receives 200 credits free 🚀</h3>
 
     <?php if ( isset( $_COOKIE['referrer'] ) && is_numeric( $_COOKIE['referrer'] ) ) {
