@@ -68,17 +68,6 @@ if (isset($_POST['hash'])) {
             $ignore_scoring = 5;
         }
 
-        // Ignore scoring if winner already has 3000 more rating than looser
-        $accunt_row_winner = $pdo->run("SELECT * FROM users WHERE id = ? LIMIT 1", [$_POST['user_won']])->fetch();
-        $monthly_rating_winner = calculateRating($accunt_row_winner['monthly_win_count'], $accunt_row_winner['monthly_loss_count'])['rating'];
-        if ($monthly_rating_winner > 3000) {
-            $accunt_row_looser = $pdo->run("SELECT monthly_win_count, monthly_loss_count FROM users WHERE id = ? LIMIT 1", [$_POST['user_lost']])->fetch();
-            $monthly_rating_looser = calculateRating($accunt_row_looser['monthly_win_count'], $accunt_row_looser['monthly_loss_count'])['rating'];
-            if ($monthly_rating_winner-3000 > $monthly_rating_looser) {
-                $ignore_scoring = 4;
-            }
-        }
-
         $pdo->run("INSERT INTO games_logging (`user_won`, `user_lost`, `timestamp`, `length`, `ignore_scoring`) VALUES (?, ?, ?, ?, ?);", [$_POST['user_won'], $_POST['user_lost'], TIMESTAMP, $_POST['length'], $ignore_scoring]);
 
         if ($ignore_scoring === 0) {
@@ -110,7 +99,7 @@ if (isset($_POST['log_game'])) {
         echo '<div class="error">The username specified as winner is yourself. You cannot play versus yourself in this game. <a href="javascript: history.go(-1);">Go back and correct</a>.</div>';
     } else {
         $pdo = PDOWrap::getInstance();
-        $row = $pdo->run("SELECT id, monthly_win_count, monthly_loss_count FROM users WHERE username = ? LIMIT 1", [$_POST['username']])->fetch();
+        $row = $pdo->run("SELECT id FROM users WHERE username = ? LIMIT 1", [$_POST['username']])->fetch();
         if (!isset($row['id'])) {
             echo '<div class="error">There is no account with the specified username. <a href="javascript: history.go(-1);">Go back and correct</a>.</div>';
         } else {
@@ -122,16 +111,6 @@ if (isset($_POST['log_game'])) {
             $row2 = $pdo->run("SELECT COUNT(*) as win_count_same_day FROM games_logging WHERE `user_won` = ? AND `user_lost` = ? AND (`timestamp` = ? OR `timestamp` > ?);", [$user_won, $user_lost, $timestamp, $one_day_ago])->fetch();
             if ($row2['win_count_same_day'] > 2) {
                 $ignore_scoring = 5;
-            }
-
-            // Ignore scoring if winner already has 3000 more rating than looser
-            $monthly_rating_winner = calculateRating($row['monthly_win_count'], $row['monthly_loss_count'])['rating'];
-            if ($monthly_rating_winner > 3000) {
-                $accunt_row_looser = $pdo->run("SELECT monthly_win_count, monthly_loss_count FROM users WHERE id = ? LIMIT 1", [$user_lost])->fetch();
-                $monthly_rating_looser = calculateRating($accunt_row_looser['monthly_win_count'], $accunt_row_looser['monthly_loss_count'])['rating'];
-                if ($monthly_rating_winner-3000 > $monthly_rating_looser) {
-                    $ignore_scoring = 4;
-                }
             }
 
             $pdo->run("INSERT INTO games_logging (`user_won`, `user_lost`, `timestamp`, `ignore_scoring`) VALUES (?, ?, ?, ?);", [$user_won, $user_lost, $timestamp, $ignore_scoring]);
