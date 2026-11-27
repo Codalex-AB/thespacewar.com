@@ -41,6 +41,7 @@ $internal_redirects = [
     'cards/secret-deposit' => 'cards/extra-deposit',
     'cards/deploy-starship' => 'cards/deploy-spaceship',
     'cards/fusion-ship' => 'cards/vanguard',
+    'cards/collision-skill' => 'cards/fury',
 ];
 
 
