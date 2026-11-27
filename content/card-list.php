@@ -10,6 +10,14 @@ if ($selected_deck !== null) {
     });
 }
 
+$stat_sort_value = static function (string $value) : string {
+    return $value === 'X' ? '100' : $value;
+};
+uasort($cards, static function (array $first_card, array $second_card) use ($stat_sort_value) : int {
+    return (int) $stat_sort_value((string) $second_card['cost']) <=> (int) $stat_sort_value((string) $first_card['cost'])
+        ?: $first_card['deck_id'] <=> $second_card['deck_id'];
+});
+
 $card_groups = [
     'Commanders' => [],
     'Spaceship' => [],
@@ -18,7 +26,11 @@ $card_groups = [
     'Missile' => [],
     'Defense' => [],
 ];
-foreach (commanderData() as $slug => $commander) {
+$commanders = commanderData();
+uasort($commanders, static function (array $first_commander, array $second_commander) : int {
+    return $first_commander['deck'] <=> $second_commander['deck'];
+});
+foreach ($commanders as $slug => $commander) {
     if ($selected_deck !== null && $commander['deck'] != $selected_deck) continue;
 
     $card_groups['Commanders'][] = [
@@ -42,7 +54,7 @@ foreach ($cards as $card) {
     $(function () {
         $('#result_table').DataTable({
             dom: '<"card-table-controls"fl>tp',
-            order: [[2, 'asc']],
+            order: [[5, 'desc'], [2, 'asc']],
             columnDefs: [{targets: 0, orderable: false}],
             autoWidth: false,
             pageLength: 10,
@@ -211,12 +223,12 @@ foreach ($cards as $card) {
                         </a>
                     </td>
                     <td class="card-name" role="cell"><?=htmlspecialchars($card['name'])?></td>
-                    <td class="card-deck" role="cell"><?=htmlspecialchars($card['deck_name'])?></td>
+                    <td class="card-deck" role="cell" data-order="<?=(int) $card['deck_id']?>"><?=htmlspecialchars($card['deck_name'])?></td>
                     <td class="card-type" role="cell"><?=htmlspecialchars($card['type'])?></td>
                     <?php foreach (['copies' => 'Copies', 'cost' => 'Cost', 'attack' => 'Attack', 'defense' => 'Defense'] as $key => $label) {
                         $value = (string) $card[$key];
                     ?>
-                        <td class="card-stat" role="cell" data-order="<?=htmlspecialchars($value === 'X' ? '100' : $value)?>" data-search="<?=htmlspecialchars($value)?>">
+                        <td class="card-stat" role="cell" data-order="<?=htmlspecialchars($stat_sort_value($value))?>" data-search="<?=htmlspecialchars($value)?>">
                             <span class="card-stat-label"><?=$label?></span><?=htmlspecialchars($value === '' ? '—' : $value)?>
                         </td>
                     <?php } ?>
