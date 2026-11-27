@@ -423,6 +423,12 @@ $framed_cards = get_framed_cards( $logged_in['id'] );
         padding:10px;
         border:3px dashed #b7c9ff;
     }
+    .account-deck-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
     .account-deck-row {
         align-items: center;
         display: grid;
@@ -498,7 +504,10 @@ if ($edit_deck) {
 
     echo "<p><a href='/constructed'>Rules for Constructed Play</a>.</p>";
 
-    echo "<p style='text-align:center;'><a href='/account/deck?create' class='big-button'>Create New Deck</a></p>";
+    echo "<p class='account-deck-actions'>
+        <a href='/account/deck?create' class='big-button'>Create New Deck</a>
+        <a href='https://play.thespacewar.com/' class='big-button'>Start to play</a>
+    </p>";
 
     $selected_deck_id = selected_constructed_deck_id();
     $result = $pdo->run("SELECT * FROM decks WHERE user_id = ? ORDER BY time_saved DESC", [$logged_in['id']])->fetchAll();
