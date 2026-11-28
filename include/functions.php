@@ -135,38 +135,29 @@ function getCardData() : array
         3 => 'United Stars',
     ];
 
-    // Instant speed, but has a delay. Updates has to be commited
-    //$json = file_get_contents('/var/www/play.thespacewar.com/server/card/rawCardData.cache.json');
-    $json = ''; // now deactivated because we don't do commits anymore. 2025-12-10
+    $json = file_get_contents('https://admin.thespacewar.com/services/api/cards?deck=all');
 
-    // Failing for some reason
-    if (substr_count($json, '"id":') < 20) {
-        // Takes 0.8 seconds to fetch!
-        // This is from the original server
-        $json = file_get_contents('https://admin.thespacewar.com/services/api/cards?deck=all');
+    $json = json_decode($json);
 
-        $json = json_decode($json);
-
-        foreach ($json as $k => $v) {
-            $slug = nameToSlug($v->name);
-            $cards_array[$slug] = [
-                'id' => (int) $v->id,
-                'slug' => $slug,
-                'name' => $v->name,
-                'cost' => $v->price,
-                'type' => $type[$v->type_card],
-                'attack' => $v->attack,
-                'defense' => $v->defense,
-                'copies' => $v->number_copies,
-                'text' => $v->detail,
-                'artist' => $v->author,
-                'deck_id' => $v->deck,
-                'deck_name' => $deck[$v->deck],
-            ];
-        }
-        save_cache( 'getCardData3', serialize( $cards_array ) );
-        return $cards_array;
+    foreach ($json as $k => $v) {
+        $slug = nameToSlug($v->name);
+        $cards_array[$slug] = [
+            'id' => (int) $v->id,
+            'slug' => $slug,
+            'name' => $v->name,
+            'cost' => $v->price,
+            'type' => $type[$v->type_card],
+            'attack' => $v->attack,
+            'defense' => $v->defense,
+            'copies' => $v->number_copies,
+            'text' => $v->detail,
+            'artist' => $v->author,
+            'deck_id' => $v->deck,
+            'deck_name' => $deck[$v->deck],
+        ];
     }
+    save_cache( 'getCardData3', serialize( $cards_array ) );
+    return $cards_array;
 
     $json = json_decode($json);
 
