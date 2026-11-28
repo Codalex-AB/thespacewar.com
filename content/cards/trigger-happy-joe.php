@@ -2,7 +2,7 @@
 
 <h2>Cards Good With</h2>
 
-<?=cardImage('full-attack')?>
+<?=cardImage('anger')?>
 
 <h2>Targets with just 1 defense</h2>
 

@@ -29,16 +29,11 @@
 <?=cardImage('hacker')?>
 <?=cardImage('death-ray-cannon')?>
 
-<h2>Rule Clarifications</h2>
-
-<ul>
-    <li>Does not stop collisions of spaceships (<a href='/cards/pursuiter'>Pursuiter</a>, <a href='/cards/collision-skill'>Collision Skill</a>).</li>
-</ul>
-
 
 <h2>Changelog During Playtesting</h2>
 
 <ul>
+    <li>Buff in November 2026: Removed the option "Target spaceship or missile cannot be attacked this turn" and added draw a card.</li>
     <li>Buff in January 2026: This option added "Target spaceship or missile cannot be attacked this turn"</li>
     <li>Buff in July 2021: Can now cancel any attack, not only from spaceships.</li>
     <li>September 2018: Created.</li>

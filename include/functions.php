@@ -820,14 +820,14 @@ function commanderData() : array
         ],
         'keve-bakins' => [
             'id' => 2,
-            'life' => 4,
+            'life' => 2,
             'deck' => 3,
             'name' => 'Keve Bakins',
             'title' => 'Tactical Organizer',
             'rules' => 'Deck building: You may include up to 4 copies of each card instead of 3.<br><br>Once per turn during your action phase: you may discard a card to draw a card.',
             'lore' => 'Keve Bakins believes wars are won through preparation. His meticulous planning keeps his forces ready, with more options than his enemies can anticipate.',
             'changelog' => [
-                'Buff in November 2026: Added "Once per turn during your action phase: you may discard a card to draw a card."',
+                'Buff in November 2026: Added "Once per turn during your action phase: you may discard a card to draw a card.". Life reduced from 4 to 2.',
                 'Reworked in November 2026: New deck-building ability replaces both station-card abilities. Life reduced from 6 to 4. Moved to the United Stars deck.',
                 'Buff in October 2026: Life increased from 3 to 6.',
                 'Buff in December 2025: Second ability added (look at station cards and choose which are flipped).',
