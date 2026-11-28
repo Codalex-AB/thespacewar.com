@@ -244,29 +244,47 @@ img.big:hover, img.extra-big:hover {transform:none;box-shadow:0 0 11px 5px #666;
 <?php if(URL === '') { ?> 
 .home-play {margin: 0 auto;}
 .showcase-cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
   isolation: isolate;
   margin-top: 8px;
-  /* Leave room for the rotated corners above and below the grid row. */
+  /* Leave room for the rotated corners above and below the cards. */
   padding-block: clamp(14px, 3vw, 24px);
 }
-.showcase-cards a {
-  grid-area: 1 / 1;
-  width: min(25%, 164px);
-  translate: var(--card-offset, 0) 0;
-  rotate: var(--card-angle, 0deg);
-  transition: rotate .2s ease, scale .2s ease;
-}
-.showcase-cards img {display: block; width: 100%; aspect-ratio: 7 / 10; object-fit: contain;}
-.showcase-cards a:nth-child(1) {--card-offset: -122%; --card-angle: -15deg; z-index: 1;}
-.showcase-cards a:nth-child(2) {--card-offset: -62%; --card-angle: -8deg; z-index: 2;}
-.showcase-cards a:nth-child(3) {z-index: 3;}
-.showcase-cards a:nth-child(4) {--card-offset: 62%; --card-angle: 8deg; z-index: 2;}
-.showcase-cards a:nth-child(5) {--card-offset: 122%; --card-angle: 15deg; z-index: 1;}
-.showcase-cards a:is(:hover, :focus-visible) {z-index: 4; rotate: 0deg; scale: 1.06;}
 .showcase-cards a:focus-visible {outline: 2px solid #9cd2ff; outline-offset: 3px;}
+
+@media (width > 900px) {
+  .showcase-cards {position: relative; height: 250px;}
+  .showcase-cards a {display: block; position: absolute;}
+  .showcase-cards img {height: 250px; transition: all .2s ease; image-rendering: -webkit-optimize-contrast;}
+  .showcase-cards a:nth-child(1) {transform: translateX(-50%) rotate(-15deg); left: 25%; z-index: 1;}
+  .showcase-cards a:nth-child(2) {transform: translateX(-50%) rotate(-10deg); left: 38%; z-index: 3;}
+  .showcase-cards a:nth-child(3) {transform: translateX(-50%); left: 50%; z-index: 5;}
+  .showcase-cards a:nth-child(4) {transform: translateX(-50%) rotate(15deg); left: 62%; z-index: 4;}
+  .showcase-cards a:nth-child(5) {transform: translateX(-50%) rotate(10deg); left: 75%; z-index: 2;}
+  .showcase-cards a:is(:hover, :focus-visible) {z-index: 6; transform: translateX(-50%);}
+  .showcase-cards a:is(:hover, :focus-visible) img {height: 400px; box-shadow: 0 0 100px 72px #000; margin-top: -70px; filter: contrast(95%);}
+}
+
+@media (max-width: 900px) {
+  .showcase-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .showcase-cards a {
+    grid-area: 1 / 1;
+    width: min(25%, 164px);
+    translate: var(--card-offset, 0) 0;
+    rotate: var(--card-angle, 0deg);
+    transition: rotate .2s ease, scale .2s ease;
+  }
+  .showcase-cards img {display: block; width: 100%; aspect-ratio: 7 / 10; object-fit: contain;}
+  .showcase-cards a:nth-child(1) {--card-offset: -122%; --card-angle: -15deg; z-index: 1;}
+  .showcase-cards a:nth-child(2) {--card-offset: -62%; --card-angle: -8deg; z-index: 2;}
+  .showcase-cards a:nth-child(3) {z-index: 3;}
+  .showcase-cards a:nth-child(4) {--card-offset: 62%; --card-angle: 8deg; z-index: 2;}
+  .showcase-cards a:nth-child(5) {--card-offset: 122%; --card-angle: 15deg; z-index: 1;}
+  .showcase-cards a:is(:hover, :focus-visible) {z-index: 4; rotate: 0deg; scale: 1.06;}
+}
 
 .home-register {max-width: 24rem; margin: 8px auto 0;}
 .home-register > input[type="text"] {flex-basis: 8rem;}
