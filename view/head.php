@@ -382,12 +382,12 @@ img.big:hover, img.extra-big:hover {transform:none;box-shadow:0 0 11px 5px #666;
 
 <?php if (URL != 'cards/' && strpos(URL, 'cards/', 0) === 0) { ?>
   <div class="cards" style="margin-top:-40px;">
-    <p><a href="/cards/">← CARD LIST</a></p>
+    <p><a href="/card-list">← CARD LIST</a></p>
     <div style="text-align:center;margin-bottom:-10px;">- CARD -</div>  
 <?php } ?>
 
 <?php if (URL != 'commanders/' && strpos(URL, 'commanders/', 0) === 0) { ?>
   <div class="cards commander" style="margin-top:-40px;">
-    <p><a href="/cards/">← CARD LIST</a></p>
+    <p><a href="/card-list">← CARD LIST</a></p>
     <div style="text-align:center;margin-bottom:-10px;">- COMMANDER CARD -</div>
 <?php } ?>
