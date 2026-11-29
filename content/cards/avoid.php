@@ -18,7 +18,7 @@ foreach (getCardData() as $card_slug => $card) {
 
 <?=cardImage('neutralization')?>
 <?=cardImage('fatal-error')?>
-<?=cardImage('luck')?>
+<?=cardImage('great-disturbance')?>
 
 <h2>Works really good with</h2>
 

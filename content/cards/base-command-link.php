@@ -6,6 +6,7 @@
 <h2>Cards Good With</h2>
 
 <?=cardImage('extra-deposit')?>
+<?=cardImage('corrupted-outpost')?>
 
 
 <h2>Changelog During Playtesting</h2>

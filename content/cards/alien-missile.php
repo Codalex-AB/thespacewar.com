@@ -1,7 +1,10 @@
 <h2>Compare With</h2>
 
-<?=cardImage('nuclear-missile')?>
-<?=cardImage('defense-cannon')?>
+<?=cardImage('explosive-missile')?>
+
+<h2>Related</h2>
+
+<?=cardImage('commander-staux')?>
 
 <h2>Changelog During Playtesting</h2>
 

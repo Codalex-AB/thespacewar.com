@@ -15,7 +15,6 @@ foreach (getCardData() as $card_slug => $card) {
 
 <?=cardImage('neutralization')?>
 <?=cardImage('supernova')?>
-<?=cardImage('target-missed')?>
 
 <h2>Good with this</h2>
 

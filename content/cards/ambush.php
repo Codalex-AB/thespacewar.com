@@ -1,11 +1,15 @@
 <h2>Examples of Great Targets</h2>
 
 <?=cardImage('starhunter')?>
-<?=cardImage('stormfalcon')?>
+<?=cardImage('drone-leader')?>
 <?=cardImage('disturbing-sensor')?>
 <?=cardImage('hunter')?>
 <?=cardImage('explosive-missile')?>
-<?=cardImage('nuclear-missile')?>
+<?=cardImage('the-shade')?>
+<?=cardImage('the-gladiator')?>
+<?=cardImage('deadly-sniper')?>
+<?=cardImage('emp-missile')?>
+<?=cardImage('cluster-nuke')?>
 
 <h2>Works good with</h2>
 

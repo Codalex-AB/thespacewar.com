@@ -2,7 +2,7 @@
 
 <ul>
     <li>You play against a deck that has few but big cards to put in play.</li>
-    <li>When you can use it to remove a big Shield.</li>
+    <li>When your deck has many low costing cards.</li>
 </ul>
 
 <h2>Works Very Good With</h2>

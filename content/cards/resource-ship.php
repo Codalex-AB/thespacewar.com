@@ -7,7 +7,6 @@
 <h2>Cards Good With</h2>
 
 <?=cardImage('commander-frank-johnson')?>
-<?=cardImage('obstacles')?>
 
 <h2>Changelog During Playtesting</h2>
 

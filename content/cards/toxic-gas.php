@@ -4,7 +4,7 @@
 
 <?=cardImage('fast-missile')?>
 <?=cardImage('explosive-missile')?>
-<?=cardImage('acid-projectile')?>
+<?=cardImage('alien-missile')?>
 
 
 <h2>Changelog During Playtesting</h2>

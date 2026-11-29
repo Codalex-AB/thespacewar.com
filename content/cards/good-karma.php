@@ -1,5 +1,3 @@
-<p>Can be a big weapon if used for Mill.</p>
-
 <h2>Good against this</h2>
 
 <?=cardImage('neutralization')?>
@@ -8,7 +6,6 @@
 <h2>Good With</h2>
 
 <?=cardImage('commander-the-miller')?>
-
 
 <h2>Compare With</h2>
 

@@ -13,6 +13,7 @@
 
 <?=cardImage('disturbing-sensor')?>
 <?=cardImage('disturbing-signals')?>
+<?=cardImage('ambush')?>
 
 <h2>Changelog During Playtesting</h2>
 

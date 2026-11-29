@@ -1,6 +1,7 @@
 <h2>Good Cards With Starhunter</h2>
 
 <?=cardImage('moment-of-peace')?>
+<?=cardImage('target-missed')?>
 
 <h2>Good Cards Against Starhunter</h2>
 

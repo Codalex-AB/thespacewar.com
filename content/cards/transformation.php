@@ -1,3 +1,20 @@
+<h2>Spaceships with attack value 3 or more</h2>
+
+<?php
+foreach (getCardData() as $card_slug => $card) {
+    if ($card['type'] !== 'Spaceship') continue;
+    if (!is_numeric($card['attack']) || (int) $card['attack'] < 3) continue;
+
+    echo cardImage($card_slug);
+}
+?>
+
+<h2>How it can be stopped</h2>
+
+<?=cardImage('neutralization')?>
+<?=cardImage('great-disturbance')?>
+<?=cardImage('return')?>
+<?=cardImage('fatal-error')?>
 
 <h2>Changelog During Playtesting</h2>
 

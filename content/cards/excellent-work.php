@@ -1,7 +1,3 @@
-<p>Your commander has done an excellent work.</p>
-
-<p>This card is actually one of the best cards in the game as you can choose between two very different good options. </p>
-
 <h2>Other cards that can make you draw</h2>
 
 <?=cardImage('luck')?>
@@ -12,6 +8,7 @@
 <h2>Cards Good With</h2>
 
 <?=cardImage('commander-the-miller')?>
+<?=cardImage('commander-frank-johnson')?>
 
 
 <h2>Changelog During Playtesting</h2>

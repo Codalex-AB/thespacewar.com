@@ -8,14 +8,21 @@
 <?=cardImage('death-ray-cannon')?>
 <?=cardImage('energy-source')?>
 <?=cardImage('explosive-missile')?>
-<?=cardImage('fast-missile')?>
 <?=cardImage('neutralization')?>
 <?=cardImage('avoid')?>
-<?=cardImage('disturbing-signals')?>
 <?=cardImage('moment-of-peace')?>
 <?=cardImage('hunter')?>
 <?=cardImage('meteor-shower')?>
 <?=cardImage('great-disturbance')?>
+<?=cardImage('drone-leader')?>
+<?=cardImage('scout')?>
+<?=cardImage('starhunter')?>
+<?=cardImage('stormfalcon')?>
+<?=cardImage('the-shade')?>
+<?=cardImage('disturbing-sensor')?>
+<?=cardImage('the-liberator')?>
+<?=cardImage('hacker')?>
+<?=cardImage('base-command-link')?>
 
 <h2>Changelog During Playtesting</h2>
 

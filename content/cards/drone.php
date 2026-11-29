@@ -2,7 +2,7 @@
 
 <h2>Cards Good With</h2>
 
-<?=cardImage('full-attack')?>
+<?=cardImage('fury')?>
 <?=cardImage('drone-leader')?>
 <?=cardImage('collision-skill')?>
 
@@ -12,6 +12,7 @@
 <?=cardImage('trigger-happy-joe')?>
 <?=cardImage('cluster-nuke')?>
 <?=cardImage('mega-shield')?>
+<?=cardImage('defense-cannon')?>
 
 <h2>Changelog During Playtesting</h2>
 

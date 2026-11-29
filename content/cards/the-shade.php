@@ -8,7 +8,7 @@
 <h2>Cards Good Against</h2>
 
 <?=cardImage('energy-shield')?>
-<?=cardImage('fatal-error')?>
+<?=cardImage('ambush')?>
 
 <h2>Rule clarifications</h2>
 

@@ -1,5 +1,9 @@
 <p>The Explosive Missile is a threat to make 4 damage at the opponent's station if nothing is done to handle it.</p>
 
+<h2>Compare With</h2>
+
+<?=cardImage('alien-missile')?>
+
 <h2>Cards Good With</h2>
 
 <?=cardImage('emp-missile')?>

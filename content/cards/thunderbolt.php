@@ -5,6 +5,10 @@
 <?=cardImage('the-gladiator')?>
 <?=cardImage('battlestar')?>
 
+<h2>Good answer to</h2>
+
+<?=cardImage('commander-the-miller')?>
+
 <h2>Changelog During Playtesting</h2>
 
 <ul>

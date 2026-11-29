@@ -11,6 +11,11 @@
     <li>First give 3 damage to all the cards on the table (except duration cards) and then afterwards give 1 damage to the station of the opponent or another 1 damage to the shield if it exist then do the same with your own station and shield but 2 damage instead of 1.</li>
 </ul>
 
+<h2>Compare With</h2>
+
+<?=cardImage('cluster-nuke')?>
+<?=cardImage('trigger-happy-joe')?>
+
 <h2>Changelog During Playtesting</h2>
 
 <ul>

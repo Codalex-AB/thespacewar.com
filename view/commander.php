@@ -40,17 +40,74 @@ foreach ($cards_array as $card_slug => $card): ?>
 
 <?php if ($slug === 'the-miller'): ?>
 <h2>Cards Good With This Commander</h2>
-
 <?=cardImage('excellent-work')?>
 <?=cardImage('grand-opportunity')?>
 <?=cardImage('good-karma')?>
 <?=cardImage('release-of-energy')?>
 <?=cardImage('discovery')?>
 <?=cardImage('sabotage')?>
-
-
+<?=cardImage('base-command-link')?>
+<?=cardImage('brilliance')?>
 <?php endif; ?>
 
+<?php if ($slug === 'frank-johnson'): ?>
+<h2>Cards Good With This Commander</h2>
+<?=cardImage('excellent-work')?>
+<?=cardImage('resource-ship')?>
+<?php endif; ?>
+
+<?php if ($slug === 'staux'): ?>
+<h2>Related cards</h2>
+
+<?=cardImage('acid-projectile')?>
+<?=cardImage('alien-missile')?>
+<?php endif; ?>
+
+<?php
+$card_filters = [];
+switch ($slug) {
+    case 'capt-wayne-mccarter':
+        $card_filters['Slow Spaceships'] = static function (array $card) : bool {
+            return $card['type'] === 'Spaceship' && preg_match('/\bSlow\b/i', $card['text'] ?? '') === 1;
+        };
+        $card_filters['Spaceships With Attack Value 2 or More'] = static function (array $card) : bool {
+            return $card['type'] === 'Spaceship' && is_numeric($card['attack']) && $card['attack'] >= 2;
+        };
+        break;
+    case 'naalox':
+        $card_filters['Spaceships With Action Cost 1'] = static function (array $card) : bool {
+            return $card['type'] === 'Spaceship' && is_numeric($card['cost']) && $card['cost'] == 1;
+        };
+        break;
+    case 'nicia-satu':
+        $card_filters['0-Cost Cards'] = static function (array $card) : bool {
+            return is_numeric($card['cost']) && $card['cost'] == 0;
+        };
+        break;
+    case 'capt-shera-kinson':
+        $card_filters['Spaceships With Action Cost 5 or More'] = static function (array $card) : bool {
+            return $card['type'] === 'Spaceship' && is_numeric($card['cost']) && $card['cost'] >= 5;
+        };
+        break;
+}
+
+if ($card_filters !== []) {
+    $cards = getCardData();
+    foreach ($card_filters as $heading => $matches_card) {
+        $matching_cards = array_filter($cards, $matches_card);
+        if ($slug === 'capt-shera-kinson') {
+            uasort($matching_cards, static function (array $first_card, array $second_card) : int {
+                return $second_card['cost'] <=> $first_card['cost'];
+            });
+        }
+
+        echo '<h2>'.$heading.'</h2>';
+        foreach ($matching_cards as $card_slug => $card) {
+            echo cardImage($card_slug);
+        }
+    }
+}
+?>
 
 <h2>Changelog During Playtesting</h2>
 

@@ -17,7 +17,6 @@
 <?=cardImage('big-repair-ship')?>
 <?=cardImage('small-repair-ship')?>
 <?=cardImage('deploy-spaceship')?>
-<?=cardImage('vanguard')?>
 
 <p>Luck is important to counter most good cards against this. Destiny Decided also blocks Supernova. The repair ships are useful not only for reactivating it after an EMP attack, but also for repairing damage.</p>
 

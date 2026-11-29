@@ -5,10 +5,8 @@
 <h2>Good Targets</h2>
 
 <?=cardImage('trigger-happy-joe')?>
-<?=cardImage('the-gladiator')?>
 <?=cardImage('hunter')?>
 <?=cardImage('drone')?>
-<?=cardImage('alien-missile')?>
 <?=cardImage('pursuiter')?>
 
 <h2>Cards Good Against Defense Cannon</h2>

@@ -3,7 +3,11 @@
 <h2>Good targets to destroy with this</h2>
 
 <?=cardImage('disturbing-sensor')?>
-<?=cardImage('stormfalcon')?>
+<?=cardImage('starhunter')?>
+<?=cardImage('drone-leader')?>
+<?=cardImage('deadly-sniper')?>
+<?=cardImage('the-gladiator')?>
+<?=cardImage('cluster-nuke')?>
 <?=cardImage('explosive-missile')?>
 <?=cardImage('emp-missile')?>
 

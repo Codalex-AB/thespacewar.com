@@ -5,6 +5,7 @@
 <?=cardImage('starship')?>
 <?=cardImage('the-dark-destroyer')?>
 <?=cardImage('carrier')?>
+<?=cardImage('supernova')?>
 
 <h2>Compare with</h2>
 

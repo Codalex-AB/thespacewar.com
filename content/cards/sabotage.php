@@ -19,7 +19,7 @@
 
 <h2>Good Combo With</h2>
 
-<?=cardImage('obstacles')?>
+<?=cardImage('sabotage')?>
 
 <h2>Other Cards That Force the Opponent to Draw</h2>
 

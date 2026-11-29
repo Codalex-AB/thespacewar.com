@@ -1,13 +1,18 @@
-<h2>Cards Good With</h2>
+<h2>Good With</h2>
 
 <?=cardImage('carrier')?>
 <?=cardImage('drone')?>
 <?=cardImage('trigger-happy-joe')?>
+<?=cardImage('acid-projectile')?>
+<?=cardImage('fast-missile')?>
 
 <h2>Compare With</h2>
 
 <?=cardImage('full-attack')?>
 
+<h2>Good Against this</h2>
+
+<?=cardImage('target-missed')?>
 
 <h2>Changelog During Playtesting</h2>
 

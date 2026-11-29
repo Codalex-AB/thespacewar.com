@@ -5,6 +5,9 @@
 <?=cardImage('big-repair-ship')?>
 <?=cardImage('repair-shield')?>
 
+<h2>Good With</h2>
+
+<?=cardImage('deploy-spaceship')?>
 
 <h2>Changelog During Playtesting</h2>
 

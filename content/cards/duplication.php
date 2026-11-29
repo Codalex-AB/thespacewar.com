@@ -6,10 +6,9 @@
 
 <h2>Common Cards to Duplicate</h2>
 
-<?=cardImage('acid-projectile')?>
 <?=cardImage('fast-missile')?>
 <?=cardImage('explosive-missile')?>
-<?=cardImage('drone')?>
+<?=cardImage('fury')?>
 <?=cardImage('toxic-gas')?>
 <?=cardImage('time-travel-portal')?>
 <?=cardImage('death-ray-cannon')?>

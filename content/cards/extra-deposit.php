@@ -18,6 +18,7 @@
 <?=cardImage('discovery')?>
 <?=cardImage('disturbing-sensor')?>
 <?=cardImage('sabotage')?>
+<?=cardImage('disturbing-signals')?>
 <?=cardImage('great-disturbance')?>
 
 <h2>Good Against</h2>

@@ -7,6 +7,14 @@
 <?=cardImage('starhunter')?>
 <?=cardImage('death-ray-cannon')?>
 <?=cardImage('stormfalcon')?>
+<?=cardImage('meteor-shower')?>
+
+<h2>How it can be stopped</h2>
+
+<?=cardImage('neutralization')?>
+<?=cardImage('great-disturbance')?>
+<?=cardImage('return')?>
+
 
 <h2>Changelog During Playtesting</h2>
 

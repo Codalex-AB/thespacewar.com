@@ -6,7 +6,6 @@
 
 <h2>Cards Good Against</h2>
 
-<?=cardImage('pursuiter')?>
 <?=cardImage('energy-shield')?>
 <?=cardImage('fatal-error')?>
 

@@ -4,6 +4,7 @@
 
 <?=cardImage('great-plan')?>
 <?=cardImage('commander-dr-stein')?>
+<?=cardImage('deja-vu')?>
 
 <h2>Good cards against this</h2>
 

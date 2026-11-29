@@ -3,17 +3,17 @@
 <h2>Key event cards that it stops</h2>
 
 <?=cardImage('supernova')?>
+<?=cardImage('electrocution')?>
 <?=cardImage('target-missed')?>
 <?=cardImage('fatal-error')?>
+<?=cardImage('luck')?>
+<?=cardImage('cancel')?>
 
 <h2>How it can be stopped</h2>
 
 <?=cardImage('neutralization')?>
-<?=cardImage('luck')?>
+<?=cardImage('great-disturbance')?>
 
-<h2>Works really good with</h2>
-
-<?=cardImage('avoid')?>
 
 <h2>Compare With</h2>
 

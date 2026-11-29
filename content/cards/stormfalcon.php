@@ -3,7 +3,6 @@
 <h2>Cards Good Against</h2>
 
 <?=cardImage('hunter')?>
-<?=cardImage('ambush')?>
 
 <h2>Cards Good With Stormfalcon</h2>
 

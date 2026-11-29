@@ -4,6 +4,10 @@
 <?=cardImage('fast-missile')?>
 <?=cardImage('drone')?>
 
+<h2>Good With</h2>
+
+<?=cardImage('fury')?>
+
 <h2>Related</h2>
 
 <?=cardImage('commander-staux')?>

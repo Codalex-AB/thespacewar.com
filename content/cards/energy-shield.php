@@ -1,4 +1,8 @@
-<p>Energy Shield is for many players a must-have. Spend those 3 actions once and continue play with less worry.</p>
+<h2>Other Shields</h2>
+
+<?=cardImage('shield')?>
+<?=cardImage('mega-shield')?>
+<?=cardImage('repair-shield')?>
 
 <h2>Cards Good Against</h2>
 
